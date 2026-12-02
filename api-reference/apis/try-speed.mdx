@@ -1,0 +1,15 @@
+---
+title: "Try a faster tier"
+description: "Prove a faster tier on the API's own inputs now. When it passes, runs use it."
+openapi: "POST /v1/skills/{slug}/speed/try"
+---
+
+Send `tier` (`1` or `2`) and, optionally, `browser` (`auto`, `cloud` or `extension`; default `auto`). The trial runs in the background and answers `202` with the `trial` and its `status_url` (also in the `Location` header). Read it with [Get a speed trial](/api-reference/apis/get-speed-trial), or pass `webhook_url` to be sent the trial when it ends. See [Hearing when a long job is done](/concepts/long-jobs).
+
+A trial reads the data the faster way and checks it gives the same rows as the API's normal run, then checks it again with a second input. When both checks pass, runs use that tier from then on. When they do not, the API stays on the tier it uses, and the trial's `message` says why.
+
+- Only the API's owner and its workspace can start a trial. Anyone else gets a `404`.
+- One trial at a time: starting another while one runs answers `409`.
+- `browser: "extension"` needs your Chrome with the Valendata extension connected.
+- A `webhook_url` that is not a public `http(s)` address answers `422`.
+- A trial is charged like a run.

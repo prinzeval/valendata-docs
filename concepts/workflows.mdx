@@ -1,16 +1,16 @@
 ---
 title: "Workflows"
-description: "A workflow chains steps together: skills, code, HTTP calls, and exports. It has its own inputs and returns the rows of its last step."
+description: "A workflow chains steps together: APIs, code, HTTP calls, and exports. It has its own inputs and returns the rows of its last step."
 ---
 
-A **workflow** runs several steps in order and passes data from one to the next. For example: run a skill that lists competitor prices, keep only the ones below your price, then post them to Slack.
+A **workflow** runs several steps in order and passes data from one to the next. For example: run an API that lists competitor prices, keep only the ones below your price, then post them to Slack.
 
 ## Steps
 
 | Step | What it does |
 | --- | --- |
-| **Skill** | Runs one of your [skills](/concepts/skills) with inputs you set. |
-| **Agent** | A browser agent does a task you describe, without a saved skill. |
+| **API** | Runs one of your [APIs](/concepts/apis) with inputs you set. |
+| **Agent** | A browser agent does a task you describe, without a saved API. |
 | **Code** | Runs Python in a sandbox to clean, join, or reshape rows. |
 | **HTTP** | Calls any URL (`GET`, `POST`, `PUT`, `DELETE`). Can use a credential from the **Vault**, which is never shown in run history. |
 | **Transform** | Map, filter, pick, or wrap rows, with no outside calls. |
@@ -21,7 +21,7 @@ A **workflow** runs several steps in order and passes data from one to the next.
 
 Every workflow starts with an **API trigger**. It lists the workflow's inputs, each with a name, a type, and an optional default. Steps use an input by writing `{{inputs.<name>}}`. Scheduled runs use the defaults.
 
-The inputs are the workflow's **contract**, just like a skill's. Callers and AI assistants read it to know what to send.
+The inputs are the workflow's **contract**, just like an API's. Callers and AI assistants read it to know what to send.
 
 ## Passing data between steps
 
@@ -41,8 +41,8 @@ A workflow run returns the rows of its last step as `outputs`. If several steps 
 
 ## Ways to start a workflow
 
-The same ways as a skill: the **Run** button, the API, an AI assistant (each workflow is a tool named `workflow_<slug>`), or a schedule. See [Build a workflow](/guides/build-a-workflow).
+The same ways as an API: the **Run** button, the API, an AI assistant (each workflow is a tool named `workflow_<slug>`), or a schedule. See [Build a workflow](/guides/build-a-workflow).
 
 ## Cost
 
-A workflow run is charged a base fee or the sum of its steps' costs, whichever is higher, never both. Skill, agent, and code steps use credits. HTTP and transform steps do not. See [Credits](/concepts/credits).
+A workflow run is charged a base fee or the sum of its steps' costs, whichever is higher, never both. API, agent, and code steps use credits. HTTP and transform steps do not. See [Credits](/concepts/credits).

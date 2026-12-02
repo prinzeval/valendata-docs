@@ -1,0 +1,18 @@
+---
+title: "Get an API's health"
+description: "Success rate and repairs over the last 20 runs, the last failure kind, and how each route is doing."
+openapi: "GET /v1/skills/{slug}/health"
+---
+
+| Field | Meaning |
+| --- | --- |
+| `success_rate_20` | Percent of the last 20 finished runs that worked. |
+| `heals_20` | How many of those needed a repair. |
+| `last_success_at` | When it last worked. |
+| `last_failure_kind` | Why the latest failure failed. See [failure kinds](/concepts/keeping-apis-working#why-runs-fail). |
+| `recipe_version` | The version runs use. |
+| `fast_path` | `{tier, status, median_seconds, description}`, or `null`. |
+| `fast_path_progress` | While a faster way is being found: `{state, tier, matches, needed, needs_other_inputs, reason}`. `state` is `proving` (it matched `matches` of the `needed` runs; `needs_other_inputs` means it also needs a run with different inputs) or `blocked` (the site refused it, e.g. `reason: "blocked: HTTP 403"`, so the API runs in a browser). `null` once the API is on its fast path or when no faster way was found. |
+| `tiers` | For each route: `attempts`, `ok`, `success_rate`, `median_seconds`, and `status` (`healthy` or `broken`). |
+
+A public API's health needs no key.

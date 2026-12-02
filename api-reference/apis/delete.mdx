@@ -1,0 +1,11 @@
+---
+title: "Delete an API"
+description: "Delete an API you own. Its runs are kept and its schedule stops."
+openapi: "DELETE /v1/skills/{slug}"
+---
+
+The API's runs stay in run history (your billing history), and its schedule stops. This cannot be undone.
+
+If a workflow uses the API, you get `409` with `detail.workflows` listing them. Remove the API from those workflows, or send `?force=true`: the API is deleted and those workflows' step fails until you point it at another API. The response lists them in `workflows_detached`.
+
+Owner only. Needs `skills:write`. MCP tool: `delete_skill`.

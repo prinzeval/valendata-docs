@@ -1,0 +1,13 @@
+---
+title: "Get an API creation"
+description: "Check an API creation until it is ready to run, needs a fix, or has failed."
+openapi: "GET /v1/skill-creations/{creation_id}"
+---
+
+`status` moves through `queued`, `recording`, `validating`, then `ready`, `needs_fix`, or `failed`. Check about every 30 seconds and show `progress` while it runs. While it waits for a free browser, it stays `queued` and `queue_position` says how many of your creations are ahead. `browser` says where it records (`cloud` or `extension`) once it starts. Once an API is saved, `source` says how it reads the site: `api` (its [open API](/guides/create-an-api#open-apis-first), named in `api_endpoint`) or `browser`. When it stops, `next_step` says what to do.
+
+`needs_fix` means the API was saved as a draft but its check run did not pass: fix it with [Improve an API](/api-reference/improvements/improve), do not create it again. `failed` means nothing was saved, and the credits it used are not given back. `cancelled` means you [stopped it](/api-reference/apis/cancel-creation) while it was building; nothing was saved.
+
+Every status, every field, and an example `needs_fix` response are in [Create an API](/guides/create-an-api#from-a-sentence).
+
+MCP tool: `get_skill_creation`.

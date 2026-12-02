@@ -1,6 +1,6 @@
 ---
 title: "Check for a marketplace update"
-description: "See whether the marketplace skill your copy came from has a newer tested version."
+description: "See whether the marketplace API your copy came from has a newer tested version."
 openapi: "GET /v1/skills/{slug}/marketplace-update"
 ---
 
@@ -10,7 +10,7 @@ When nothing is offered, `reason` says why:
 
 | `reason` | Meaning |
 | --- | --- |
-| `not_a_copy` | The skill was not cloned from the marketplace. |
+| `not_a_copy` | The API was not cloned from the marketplace. |
 | `source_gone` | The original is no longer in the marketplace. |
 | `up_to_date` | Your copy has the newest tested version. |
 | `waiting_proof` | A newer version exists but has not proved itself yet. |

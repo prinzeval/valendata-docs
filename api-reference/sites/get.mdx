@@ -1,10 +1,10 @@
 ---
 title: "Get a site"
-description: "How skills are doing on one website right now: proven, failing, or not proven yet. No key needed."
+description: "How APIs are doing on one website right now: proven, failing, or not proven yet. No key needed."
 api: "GET https://api.valendata.com/v1/sites/{domain}"
 ---
 
-Check a site before you build a skill for it, or after a run on it fails. No key needed. What the answers mean, and how to ask us to fix a site, is in [When a site does not work](/guides/when-a-site-does-not-work).
+Check a site before you build an API for it, or after a run on it fails. No key needed. What the answers mean, and how to ask us to fix a site, is in [When a site does not work](/guides/when-a-site-does-not-work).
 
 <ParamField path="domain" type="string" required>
   The site, such as `airbnb.com`. A full address works too, such as `https://www.airbnb.com/rooms/123`; only its domain is used. `www.`, `m.`, and other subdomains are dropped, so `newyork.craigslist.org` is `craigslist.org`.
@@ -18,12 +18,12 @@ Check a site before you build a skill for it, or after a run on it fails. No key
   `proven`, `failing`, or `unproven`. What each means is in [Check one site](/guides/when-a-site-does-not-work#check-one-site).
 </ResponseField>
 
-<ResponseField name="skills" type="integer | null">
-  Skills that ran on it in the last 30 days.
+<ResponseField name="APIs" type="integer | null">
+  APIs that ran on it in the last 30 days.
 </ResponseField>
 
 <ResponseField name="users" type="integer | null">
-  People who ran those skills.
+  People who ran those APIs.
 </ResponseField>
 
 <ResponseField name="runs_30d" type="integer | null">

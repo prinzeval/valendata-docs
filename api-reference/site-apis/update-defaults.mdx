@@ -1,12 +1,12 @@
 ---
 title: "Set a site's defaults"
-description: "Choose the browser profile, login, browser mode, and proxy that new skills on a site start with."
+description: "Choose the browser profile, login, browser mode, and proxy that new APIs on a site start with."
 api: "PUT https://api.valendata.com/v1/apis/{domain}/defaults"
 ---
 
-A new skill you make on this site starts with these settings. Skills you already have keep their own; to change one, use [Update a skill](/api-reference/skills/update). See [Defaults for new skills](/concepts/site-apis#defaults-for-new-skills).
+A new API you make on this site starts with these settings. APIs you already have keep their own; to change one, use [Update an API](/api-reference/apis/update). See [Defaults for new APIs](/concepts/site-apis#defaults-for-new-skills).
 
-Only what you send changes, and `null` clears a setting. Each setting is used only where the skill's creator set nothing. A profile or login must be yours. Needs `skills:write`, and `logins:write` to set `login_id`.
+Only what you send changes, and `null` clears a setting. Each setting is used only where the API's creator set nothing. A profile or login must be yours. Needs `skills:write`, and `logins:write` to set `login_id`.
 
 <ParamField header="Authorization" type="string" required>
   `Bearer vd_sk_...`. See [Authentication](/api-reference/authentication).
@@ -17,11 +17,11 @@ Only what you send changes, and `null` clears a setting. Each setting is used on
 </ParamField>
 
 <ParamField body="profile_id" type="string">
-  The [browser profile](/concepts/logins-and-browser-profiles#browser-profiles) new skills use.
+  The [browser profile](/concepts/logins-and-browser-profiles#browser-profiles) new APIs use.
 </ParamField>
 
 <ParamField body="login_id" type="string">
-  The [saved login](/concepts/logins-and-browser-profiles#saved-logins) new skills sign in with. Only your own runs sign in with it.
+  The [saved login](/concepts/logins-and-browser-profiles#saved-logins) new APIs sign in with. Only your own runs sign in with it.
 </ParamField>
 
 <ParamField body="browser_type" type="string">

@@ -1,9 +1,9 @@
 ---
-title: "Schedule a skill or workflow"
-description: "Run a skill or workflow automatically every few minutes, hours, days, or weeks, from the app, the API, or an AI assistant."
+title: "Schedule an API or workflow"
+description: "Run an API or workflow automatically every few minutes, hours, days, or weeks, from the app, the API, or an AI assistant."
 ---
 
-A **schedule** runs a skill or workflow for you on a fixed cadence. Each scheduled run appears in run history like any other [run](/concepts/runs) and uses [credits](/concepts/credits).
+A **schedule** runs an API or workflow for you on a fixed cadence. Each scheduled run appears in run history like any other [run](/concepts/runs) and uses [credits](/concepts/credits).
 
 ## In the app
 
@@ -12,7 +12,7 @@ A **schedule** runs a skill or workflow for you on a fixed cadence. Each schedul
     Click **Schedules** in the sidebar, then **New Schedule**.
   </Step>
   <Step title="Pick what to run">
-    Choose a skill or a workflow.
+    Choose an API or a workflow.
   </Step>
   <Step title="Choose how often">
     Pick a preset (every 5, 15, or 30 minutes; every hour; daily at 9:00, 12:00, 18:00, or midnight; weekly on Monday) or **Custom**: a daily time, an interval in minutes, a weekday, or a cron expression. Times are UTC.
@@ -25,18 +25,18 @@ A **schedule** runs a skill or workflow for you on a fixed cadence. Each schedul
   </Step>
 </Steps>
 
-To pause, switch **Active** off on the schedule's row. Runs missed while paused are not made up later. To remove it, click the delete icon. The skill or workflow itself is not changed.
+To pause, switch **Active** off on the schedule's row. Runs missed while paused are not made up later. To remove it, click the delete icon. The API or workflow itself is not changed.
 
 ## From the API
 
-A skill or workflow has **one** schedule. Creating a second returns `409` with the id of the one it has; change that one instead.
+An API or workflow has **one** schedule. Creating a second returns `409` with the id of the one it has; change that one instead.
 
 | Do this | Call |
 | --- | --- |
-| Schedule a skill | [`POST /v1/skills/{slug}/schedules`](/api-reference/schedules/create-skill-schedule) |
+| Schedule an API | [`POST /v1/skills/{slug}/schedules`](/api-reference/schedules/create-api-schedule) |
 | Schedule a workflow | [`POST /v1/workflows/{slug}/schedules`](/api-reference/schedules/create-workflow-schedule) |
 | See every schedule | [`GET /v1/schedules`](/api-reference/schedules/list) |
-| See one skill's or workflow's | [`GET /v1/skills/{slug}/schedules`](/api-reference/schedules/list-skill-schedules), [`GET /v1/workflows/{slug}/schedules`](/api-reference/schedules/list-workflow-schedules) |
+| See one API's or workflow's | [`GET /v1/skills/{slug}/schedules`](/api-reference/schedules/list-api-schedules), [`GET /v1/workflows/{slug}/schedules`](/api-reference/schedules/list-workflow-schedules) |
 | Change, pause, or resume | [`PATCH /v1/schedules/{schedule_id}`](/api-reference/schedules/update) |
 | Delete | [`DELETE /v1/schedules/{schedule_id}`](/api-reference/schedules/delete) |
 
@@ -52,7 +52,7 @@ Give the cadence as **one** of:
 - `every`: `hourly`, `daily`, `daily 09:00`, `weekly mon 09:00`, `30 minutes`, `2h`.
 - `cron`: a 5-field cron expression, such as `0 9 * * 1-5`.
 
-`timezone` is an IANA name (default `UTC`). `enabled: false` saves it switched off. Skill schedules also take `max_results` (default 100), and `delivery`, `notify_on`, `watch`, and `webhook_url`: see [Only what's new](#only-whats-new).
+`timezone` is an IANA name (default `UTC`). `enabled: false` saves it switched off. API schedules also take `max_results` (default 100), and `delivery`, `notify_on`, `watch`, and `webhook_url`: see [Only what's new](#only-whats-new).
 
 ## From an AI assistant
 
@@ -60,25 +60,25 @@ Ask it, for example "run austin-dentists every morning at 9". It uses `schedule_
 
 ## Only what's new
 
-A skill schedule can send you only the rows that are new or changed since its last run, tell you only when something changed, and post each run to your own URL. Workflow schedules do not have these settings.
+An API schedule can send you only the rows that are new or changed since its last run, tell you only when something changed, and post each run to your own URL. Workflow schedules do not have these settings.
 
 ### How runs are compared
 
-Every scheduled skill run is compared with the previous successful run of the same skill, with the same inputs, by the same account.
+Every scheduled API run is compared with the previous successful run of the same API, with the same inputs, by the same account.
 
 - **First run**: the starting point. Every row counts as new, and `notify_on: "changes"` does not fire for it.
 - **New**: rows that were not in the previous run.
 - **Changed**: rows in both runs where a compared field has a different value.
 - **Removed**: rows in the previous run that are not in this one. A run cut off by `max_results` may count rows just past that limit as removed.
 
-**How rows are matched.** Each row is known by its key. If the skill has a `row_key`, that is the key. Otherwise each run picks one, in this order:
+**How rows are matched.** Each row is known by its key. If the API has a `row_key`, that is the key. Otherwise each run picks one, in this order:
 
 1. An id field, such as `id`, `sku`, `ticker`, or a name ending in `_id`.
 2. A link field, such as `url`, `link`, or a name ending in `_url`. Image links do not count.
 3. A title, plus a date field when there is one.
 4. Every text field.
 
-A key field must be filled on nearly every row and never repeat. To set the key yourself, send `row_key` (up to 5 fields) to [Update a skill](/api-reference/skills/update), for example `{"row_key": ["url"]}`. Send `[]` to go back to automatic.
+A key field must be filled on nearly every row and never repeat. To set the key yourself, send `row_key` (up to 5 fields) to [Update an API](/api-reference/apis/update), for example `{"row_key": ["url"]}`. Send `[]` to go back to automatic.
 
 **Which fields are compared.** The `watch` list, when you set one. Otherwise every field except the key and time stamps such as `scraped_at`. Values are compared as a person reads them: `123` equals `"123"`, and extra spaces are ignored.
 
@@ -105,7 +105,7 @@ A key field must be filled on nearly every row and never repeat. To set the key 
 
 A failed run is always told in the app. Its webhook goes only with `every_run`. With `never`, a run that worked sends no webhook and no notice.
 
-Set these with [Schedule a skill](/api-reference/schedules/create-skill-schedule) or [Update a schedule](/api-reference/schedules/update). The schedule shows them back, plus the skill's `row_key` (`null` means automatic).
+Set these with [Schedule an API](/api-reference/schedules/create-api-schedule) or [Update a schedule](/api-reference/schedules/update). The schedule shows them back, plus the API's `row_key` (`null` means automatic).
 
 **In the app**, the schedule editor has **Send** (every row, only new rows, or new + changed), **Notify me** (every run, or only when something changes), a picker for the fields to watch (any change, only when it goes down, or only when it goes up), and a webhook URL. Run history shows a badge such as **3 new · 1 changed** on each compared run. Open it to see the new, changed, and removed rows, with the changed fields highlighted.
 
@@ -117,10 +117,10 @@ The webhook is signed and retried like a run webhook. Its body is the run, plus 
 
 - [Get a run](/api-reference/runs/get): `changes` holds the counts and a few examples.
 - [Get a run's changes](/api-reference/runs/get-changes): every new, changed, and removed row, with each changed field's old and new value.
-- [List skill runs](/api-reference/runs/list-skill-runs): the counts for each run.
+- [List API runs](/api-reference/runs/list-api-runs): the counts for each run.
 - From an AI assistant: `get_run` with `changes: true`. See [MCP tools](/ai-assistants/mcp-tools#only-whats-new).
 
-To compare a single run that is not on a schedule, see [Start a skill run](/api-reference/runs/start-skill-run#only-whats-new).
+To compare a single run that is not on a schedule, see [Start an API run](/api-reference/runs/start-api-run#only-whats-new).
 
 ### Example: new Bayse markets
 
@@ -139,7 +139,7 @@ The first run is the starting point and sends nothing. After that, a run with a 
 
 ### Example: Allbirds price drops
 
-Check a skill that lists Allbirds products once a day, and hear only about price drops:
+Check an API that lists Allbirds products once a day, and hear only about price drops:
 
 ```bash
 curl -X POST https://api.valendata.com/v1/skills/allbirds-products/schedules \

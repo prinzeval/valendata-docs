@@ -5,7 +5,7 @@ description: "Build a workflow on the canvas, declare its inputs, and run it fro
 
 ## 1. Add the steps
 
-Open **Workflows** in the sidebar and create a workflow. Tell the **Brain** (the chat beside the canvas) what you want, for example "run my competitor-prices skill, keep prices under my price, and post them to Slack". It adds the steps, writes code steps, and wires outputs into later steps. You can also add and set up steps yourself from the canvas toolbar. See [Workflows](/concepts/workflows) for the step types.
+Open **Workflows** in the sidebar and create a workflow. Tell the **Brain** (the chat beside the canvas) what you want, for example "run my competitor-prices API, keep prices under my price, and post them to Slack". It adds the steps, writes code steps, and wires outputs into later steps. You can also add and set up steps yourself from the canvas toolbar. See [Workflows](/concepts/workflows) for the step types.
 
 From code, you can create and change workflows with [`POST /v1/workflows`](/api-reference/workflows/create) and [`PATCH /v1/workflows/{slug}`](/api-reference/workflows/update).
 
@@ -25,7 +25,7 @@ You cannot delete the trigger. A workflow made before triggers existed gets one 
 
 ## 3. Use the inputs in steps
 
-Write `{{inputs.<name>}}` in any step setting: a skill step's inputs, its **Max results**, an HTTP URL or body, a condition. Code steps also get every input in the `inputs` dictionary.
+Write `{{inputs.<name>}}` in any step setting: an API step's inputs, its **Max results**, an HTTP URL or body, a condition. Code steps also get every input in the `inputs` dictionary.
 
 ## 4. Run it
 
@@ -34,7 +34,7 @@ Write `{{inputs.<name>}}` in any step setting: a skill step's inputs, its **Max 
 | The app | Click **Run** and fill in the inputs. |
 | The API | Wait for the result with [`POST /v1/workflows/{slug}/run`](/api-reference/runs/run-workflow), or start it in the background with [`POST /v1/workflows/{slug}/runs`](/api-reference/runs/start-workflow-run). |
 | An AI assistant | The `workflow_<slug>` tool. See [MCP tools](/ai-assistants/mcp-tools). |
-| A schedule | See [Schedule a skill or workflow](/guides/schedule). |
+| A schedule | See [Schedule an API or workflow](/guides/schedule). |
 
 The slug is on the workflow's **API** tab. Read the contract (inputs, output shape, track record) with [`GET /v1/workflows/{slug}`](/api-reference/workflows/get).
 

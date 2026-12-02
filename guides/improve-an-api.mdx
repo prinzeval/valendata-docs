@@ -1,9 +1,9 @@
 ---
-title: "Improve a skill"
-description: "Tell a skill in plain English what to fix or add. It relearns, a short check run tests it, and the new version goes live only if it is better."
+title: "Improve an API"
+description: "Tell an API in plain English what to fix or add. It relearns, a short check run tests it, and the new version goes live only if it is better."
 ---
 
-You can change a skill the way you would coach a person. There are five kinds of improvement:
+You can change an API the way you would coach a person. There are five kinds of improvement:
 
 | Mode | Use it when | What to write |
 | --- | --- | --- |
@@ -11,15 +11,15 @@ You can change a skill the way you would coach a person. There are five kinds of
 | **Add fields** (`add_fields`) | You want more fields, for example "also capture the star rating and review count". | The fields you want. Required. |
 | **Re-learn detail steps** (`relearn_details`) | The site changed, or fields from each result's details page come back empty. | A note. Optional. |
 | **Re-record the steps** (`relearn_steps`) | A step no longer works, or a run returns no rows. The steps to the results are recorded again, the old ones as a guide. | A note on how to reach the results. Optional. |
-| **Rebuild the fields** (`rebuild`) | The skill returns wrong values: two prices in one field, a copy of another field, or the same label on every row. Every output field is built again from the site, each one proven on two or more inputs or shown not to be on the site. A new version goes live only when every field is proven. Only the owner can start it, and it is not charged. | Nothing. |
+| **Rebuild the fields** (`rebuild`) | The API returns wrong values: two prices in one field, a copy of another field, or the same label on every row. Every output field is built again from the site, each one proven on two or more inputs or shown not to be on the site. A new version goes live only when every field is proven. Only the owner can start it, and it is not charged. | Nothing. |
 
 Start one from:
 
-- **The app**: the chat box at the top of the skill page. Say what is wrong or what it should learn, and the skill picks the mode itself. You can also ask Igris.
+- **The app**: the chat box at the top of the API page. Say what is wrong or what it should learn, and the API picks the mode itself. You can also ask Igris.
 - **Your AI assistant**: the `improve_skill` tool.
-- **The API**: [`POST /v1/skills/{slug}/improve`](/api-reference/improvements/improve), or [`POST /v1/skills/{slug}/doctor`](/api-reference/improvements/talk) to say it in plain words and let the skill decide.
+- **The API**: [`POST /v1/skills/{slug}/improve`](/api-reference/improvements/improve), or [`POST /v1/skills/{slug}/doctor`](/api-reference/improvements/talk) to say it in plain words and let the API decide.
 
-Only the skill's owner or an editor in its workspace can improve it.
+Only the API's owner or an editor in its workspace can improve it.
 
 ## Read the diagnosis
 
@@ -42,10 +42,10 @@ A run that came back short carries a `diagnosis`. It tells you what to write:
 | Field | Meaning |
 | --- | --- |
 | `missing_fields` | Fields fewer than half the rows came back with. |
-| `per_field` | For each field some rows lacked: how many rows had it, where the skill looked, and why. |
+| `per_field` | For each field some rows lacked: how many rows had it, where the API looked, and why. |
 | `partial_fields` | Fields most rows filled but a few left blank, where the page showed why. |
-| `triage_kind` | `missing_fields`, `partial_fields`, `not_shown`, `suspect_rows`, or a [failure kind](/concepts/keeping-skills-working#why-runs-fail). |
-| `quality_flags` | Rows that look wrong. See [Rows that look wrong](/concepts/keeping-skills-working#rows-that-look-wrong). |
+| `triage_kind` | `missing_fields`, `partial_fields`, `not_shown`, `suspect_rows`, or a [failure kind](/concepts/keeping-apis-working#why-runs-fail). |
+| `quality_flags` | Rows that look wrong. See [Rows that look wrong](/concepts/keeping-apis-working#rows-that-look-wrong). |
 | `suggested_hint_examples` | Hints you can pass as `feedback`. For `blocked` or `logged_out`, it says a hint will not help. |
 
 A field blank on only a few rows is checked against the page. If the value is on the card and was missed, it is a warning with hints (`partial_fields`). If the card shows no value at all, nothing is wrong (`not_shown`).
@@ -67,36 +67,36 @@ curl -X POST https://api.valendata.com/v1/skills/austin-dentists/improve \
 
 Read [`GET /v1/skill-improvements/{improvement_id}`](/api-reference/improvements/get) until `status` is `done` or `failed`.
 
-For **Add fields**, Valendata first compares your request with the fields the skill has. A new name for an existing field (say `stars` when the skill has `rating`) is merged into it (`details.merged`). An unclear request comes back as a question (`details.ambiguous`). Only really new fields are learned (`details.new_fields`).
+For **Add fields**, Valendata first compares your request with the fields the API has. A new name for an existing field (say `stars` when the API has `rating`) is merged into it (`details.merged`). An unclear request comes back as a question (`details.ambiguous`). Only really new fields are learned (`details.new_fields`).
 
 ## What happens
 
 1. **Plan.** Valendata picks the fields to work on.
-2. **Learn.** A cloud browser opens the site and relearns the skill, including each result's details page and any "show more" step. The change is saved as a new version.
+2. **Learn.** A cloud browser opens the site and relearns the API, including each result's details page and any "show more" step. The change is saved as a new version.
 3. **Check.** One short run (up to 5 rows) tests the new version.
 4. **Keep the better one.** The new version goes live only if the target fields fill on more rows and nothing else broke. Otherwise it is kept as a **candidate** version, the old version stays live, and `outcome` says why. Placeholder text, labels, or one word repeated on most rows do not count as filled.
 
 The result says `improved` (`true` if the new version is live), `changes` (each field's rows before → after), and `credits_charged`.
 
-## Skills built on an open API
+## APIs built on an open API
 
-A skill built on the site's [open API](/guides/create-a-skill#open-apis-first) has no browser steps, so every mode works on the API instead:
+An API built on the site's [open API](/guides/create-an-api#open-apis-first) has no browser steps, so every mode works on the API instead:
 
 | Mode | What it does |
 | --- | --- |
 | `fix` | Maps the named fields again on the API's answer, using your hint. |
 | `add_fields` | Maps the new fields from the same API, including from each record's own data when the list leaves them out. A field the API does not hold is not added: it is listed in `details.not_in_api`. A new field that only a few records hold is left out too, listed in `details.thin` with how many, such as `"1/10"`. No field is ever filled from another value that only looks like it. |
-| `relearn_steps`, `relearn_details` | Looks for the site's open API again, for the skill's task, start page, inputs, and fields. A new API that checks out replaces the old one when it is no worse. |
+| `relearn_steps`, `relearn_details` | Looks for the site's open API again, for the API's task, start page, inputs, and fields. A new API that checks out replaces the old one when it is no worse. |
 
-If the skill's API address is gone (it answers "not found", asks for a key, or no longer returns a list), any mode looks for the site's API again. If the API only failed for a moment, nothing is changed and the improvement says to try again.
+If the API's API address is gone (it answers "not found", asks for a key, or no longer returns a list), any mode looks for the site's API again. If the API only failed for a moment, nothing is changed and the improvement says to try again.
 
-If no other open API turns up and the old one is gone, the improvement says so, and `details.api_gone` and `details.browser_offer` are `true`. The skill can then be rebuilt by recording it in a browser. That happens only when you say yes: say "record it in a browser" in the skill's chat, or [create it again](/guides/create-a-skill) with `source: "browser"`. The recording is a new skill, charged as a creation, and the API skill stays as it is.
+If no other open API turns up and the old one is gone, the improvement says so, and `details.api_gone` and `details.browser_offer` are `true`. The Valendata API can then be rebuilt by recording it in a browser. That happens only when you say yes: say "record it in a browser" in the API's chat, or [create it again](/guides/create-an-api) with `source: "browser"`. The recording is a new API, charged as a creation, and the open-API-backed version stays as it is.
 
-Every change is checked by calling the old and the new version for real. One that helps goes live as a new version. One that does not is kept as a candidate version. There is no check run and no browser: an improvement of an API skill costs only the AI model calls and searches it made. `strategy` is `api_remap` when the fields were mapped again, or `api_rescout` when the site's API was looked for again, and `details.endpoint` names the API the skill reads after it.
+Every change is checked by calling the old and the new version for real. One that helps goes live as a new version. One that does not is kept as a candidate version. There is no check run and no browser: improving an open-API-backed API costs only the AI model calls and searches it made. `strategy` is `api_remap` when the fields were mapped again, or `api_rescout` when the site's API was looked for again, and `details.endpoint` names the site API the Valendata API reads after it.
 
 ## Compare, pin, or roll back
 
-Every improvement and every automatic repair is a new [version](/concepts/keeping-skills-working#versions). From code, you can:
+Every improvement and every automatic repair is a new [version](/concepts/keeping-apis-working#versions). From code, you can:
 
 - [List versions](/api-reference/versions/list) and [compare two versions](/api-reference/versions/diff).
 - [Restore a version](/api-reference/versions/restore). The restore is saved as a new version.
@@ -106,4 +106,4 @@ Every improvement and every automatic repair is a new [version](/concepts/keepin
 
 ## Limits
 
-One improvement at a time for your account and for each skill (`409`), up to 6 an hour (`429`), and at least 10 credits to start (`402`). On a skill built from a recording, every mode uses a cloud browser, the AI model, and the check run, all charged to you.
+One improvement at a time for your account and for each API (`409`), up to 6 an hour (`429`), and at least 10 credits to start (`402`). On an API built from a recording, every mode uses a cloud browser, the AI model, and the check run, all charged to you.

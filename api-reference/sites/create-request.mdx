@@ -21,7 +21,7 @@ Needs `skills:write`.
 </ParamField>
 
 <ParamField body="skill_id" type="string">
-  Your skill that did not work on this site.
+  Your API that did not work on this site.
 </ParamField>
 
 <ParamField body="run_id" type="string">
@@ -29,10 +29,10 @@ Needs `skills:write`.
 </ParamField>
 
 <ParamField body="creation_id" type="string">
-  Your [skill creation](/api-reference/skills/get-creation) that failed on this site.
+  Your [API creation](/api-reference/apis/get-creation) that failed on this site.
 </ParamField>
 
-Pass a `skill_id`, `run_id`, or `creation_id` when you have one. We attach the failure details from it ourselves, so you do not have to describe the error. Only your own skills, runs, and creations are read.
+Pass a `skill_id`, `run_id`, or `creation_id` when you have one. We attach the failure details from it ourselves, so you do not have to describe the error. Only your own APIs, runs, and creations are read.
 
 <ResponseField name="id" type="string">The request's id.</ResponseField>
 <ResponseField name="domain" type="string">The site's domain, taken from `url`.</ResponseField>

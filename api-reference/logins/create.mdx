@@ -1,6 +1,6 @@
 ---
 title: "Create a login"
-description: "Save a website login your skills can sign in with. It is encrypted and never returned."
+description: "Save a website login your APIs can sign in with. It is encrypted and never returned."
 openapi: "POST /v1/logins"
 ---
 
@@ -14,4 +14,4 @@ Send `"is_default": true` to make it the default login for its site, used when y
 
 Add `totp_secret` when the site asks for a code from an authenticator app. Add `code_url` when your own systems receive the site's codes; see [Two-step sign-in](/concepts/logins-and-browser-profiles#two-step-sign-in).
 
-There is no MCP tool for this on purpose: a password in a tool call would stay in the assistant's chat history. To use the login, pick it on a skill with [Update a skill](/api-reference/skills/update). See [Use a saved login](/guides/use-a-saved-login).
+There is no MCP tool for this on purpose: a password in a tool call would stay in the assistant's chat history. To use the login, pick it on an API with [Update an API](/api-reference/apis/update). See [Use a saved login](/guides/use-a-saved-login).

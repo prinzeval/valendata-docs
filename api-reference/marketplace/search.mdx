@@ -1,39 +1,39 @@
 ---
-title: "Find a skill for a task"
-description: "Skills or workflows that do a task, best first, from the public marketplace and your own, each with its price per run and track record."
+title: "Find an API for a task"
+description: "APIs or workflows that do a task, best first, from the public marketplace and your own, each with its price per run and track record."
 openapi: "GET /v1/marketplace/search"
 ---
 
-Put the task in `q`, in plain words, for example `find LinkedIn jobs in Toronto`. Matching reads the meaning of `q`, not only its words. A query that names a site, such as `linkedin`, lifts that site's skills; a skill on another site is then only a near match.
+Put the task in `q`, in plain words, for example `find LinkedIn jobs in Toronto`. Matching reads the meaning of `q`, not only its words. A query that names a site, such as `linkedin`, lifts that site's APIs; an API on another site is then only a near match.
 
-Narrow the search with `site` (only skills for this website, for example `linkedin.com`) and `category` (a [category](/concepts/skills#categories) slug, such as `real_estate`; an unknown one is `422`). `limit` is 1–50, default 10.
+Narrow the search with `site` (only APIs for this website, for example `linkedin.com`) and `category` (a [category](/concepts/apis#categories) slug, such as `real_estate`; an unknown one is `422`). `limit` is 1–50, default 10.
 
 `kind` picks what to search: `skill` (the default) or `workflow`. See [Workflows](#workflows).
 
-Results are ranked by how well they match, weighed by health (success rate over the last 20 runs, and a recent success) and a little by use. A public skill whose [track record](/guides/use-the-marketplace#track-record) reads **Working** ranks a little higher.
+Results are ranked by how well they match, weighed by health (success rate over the last 20 runs, and a recent success) and a little by use. A public API whose [track record](/guides/use-the-marketplace#track-record) reads **Working** ranks a little higher.
 
 | Field | What it is |
 | --- | --- |
 | `kind` | `skill` or `workflow`, as you searched. |
-| `slug`, `name`, `description`, `site` | The skill, and the website it works on. |
-| `category`, `category_label` | Its [category](/concepts/skills#categories): the slug and the name, such as `real_estate` and `Real Estate`. |
-| `official` | `true` for an official Valendata skill. |
-| `yours` | `true` for your own skill, or one shared into your workspace. |
-| `inputs` | Each input's `name`, `type`, and `required`. For the full contract, call [Get a skill](/api-reference/skills/get). |
-| `price` | What a run usually costs, in credits and dollars. See [Price](/api-reference/skills/get#price). |
+| `slug`, `name`, `description`, `site` | The API, and the website it works on. |
+| `category`, `category_label` | Its [category](/concepts/apis#categories): the slug and the name, such as `real_estate` and `Real Estate`. |
+| `official` | `true` for an official Valendata API. |
+| `yours` | `true` for your own API, or one shared into your workspace. |
+| `inputs` | Each input's `name`, `type`, and `required`. For the full contract, call [Get an API](/api-reference/apis/get). |
+| `price` | What a run usually costs, in credits and dollars. See [Price](/api-reference/apis/get#price). |
 | `health` | `success_rate_20` (percent of the last 20 runs that worked), `last_success_at`, and `total_runs`. |
-| `proof` | A public skill's [track record](/guides/use-the-marketplace#track-record) on real runs: `status` (`working`, `some_failures`, `failing`, `not_enough_runs`), `label`, `summary` (one plain line), `runs` and `worked` (of the last 20 counted runs), `success_rate` (`null` under 5 runs), the same over 30 days (`runs_30d`, `worked_30d`, `success_rate_30d`), `median_seconds`, `p90_seconds`, `typical_rows`, `typical_credits`, `last_worked_at`, `last_checked_at`, and `recent` (each recent run's `outcome` and `at`). `null` for a private skill. |
-| `sample_rows` | Up to 3 rows the skill returned when it was published, so you can see what it returns. |
+| `proof` | A public API's [track record](/guides/use-the-marketplace#track-record) on real runs: `status` (`working`, `some_failures`, `failing`, `not_enough_runs`), `label`, `summary` (one plain line), `runs` and `worked` (of the last 20 counted runs), `success_rate` (`null` under 5 runs), the same over 30 days (`runs_30d`, `worked_30d`, `success_rate_30d`), `median_seconds`, `p90_seconds`, `typical_rows`, `typical_credits`, `last_worked_at`, `last_checked_at`, and `recent` (each recent run's `outcome` and `at`). `null` for a private API. |
+| `sample_rows` | Up to 3 rows the API returned when it was published, so you can see what it returns. |
 | `match` | `strong`: it does this task. `near`: the closest there is. |
 | `score` | How well it matches, weighed by health. Higher is better. |
-| `run_url`, `info_url` | The routes to [run it](/api-reference/runs/run-skill) and to [read its contract](/api-reference/skills/get). |
-| `clone_url` | The route to [clone it](/api-reference/skills/clone) into your own skills. `null` when `yours` is `true`. |
+| `run_url`, `info_url` | The routes to [run it](/api-reference/runs/run-api) and to [read its contract](/api-reference/apis/get). |
+| `clone_url` | The route to [clone it](/api-reference/apis/clone) into your own APIs. `null` when `yours` is `true`. |
 
-When no skill does the task, up to 3 of the closest come back with `match: "near"`, and `hint` says so. You can then record exactly this task with [Create a skill](/api-reference/skills/create). Otherwise `hint` is `null`.
+When no API does the task, up to 3 of the closest come back with `match: "near"`, and `hint` says so. You can then record exactly this task with [Create an API](/api-reference/apis/create). Otherwise `hint` is `null`.
 
-Searching the public marketplace needs no key. With a key or session that holds `skills:read`, your own skills and your workspaces' are searched too. A key without `skills:read` searches the marketplace only. A bad key is still a `401`.
+Searching the public marketplace needs no key. With a key or session that holds `skills:read`, your own APIs and your workspaces' are searched too. A key without `skills:read` searches the marketplace only. A bad key is still a `401`.
 
-A skill that is not yours runs only after you clone it. Running it directly returns `403` `clone_required`. See [Errors](/api-reference/errors#error-body).
+An API that is not yours runs only after you clone it. Running it directly returns `403` `clone_required`. See [Errors](/api-reference/errors#error-body).
 
 MCP tool: `search_skills`.
 
@@ -41,7 +41,7 @@ MCP tool: `search_skills`.
 
 With `kind=workflow`, the results are workflows, in the same shape:
 
-- `inputs`, `price`, `sample_rows`, `match`, and `score` work as for skills. `price` is the typical cost of its last 20 completed runs, or its base fee before any. Sample rows hold no secret fields, and long values are cut short.
+- `inputs`, `price`, `sample_rows`, `match`, and `score` work as for APIs. `price` is the typical cost of its last 20 completed runs, or its base fee before any. Sample rows hold no secret fields, and long values are cut short.
 - `health` has `total_runs` only, and `proof` is `null`.
 - `site` and `official` are not used. The `site` filter does not apply.
 - `run_url` is [Run a workflow and wait](/api-reference/runs/run-workflow), `info_url` is [Get a workflow](/api-reference/workflows/get), and `clone_url` is [Clone a workflow](/api-reference/workflows/clone). `clone_url` is `null` when `yours` is `true`. A workflow that is not yours answers `404` to a run until you clone it.

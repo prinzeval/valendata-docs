@@ -1,10 +1,10 @@
 ---
 title: "Get a site API"
-description: "One website's endpoints, with their inputs, output fields, and health, and the defaults new skills there start with."
+description: "One website's endpoints, with their inputs, output fields, and health, and the defaults new APIs there start with."
 api: "GET https://api.valendata.com/v1/apis/{domain}"
 ---
 
-Needs `skills:read`. Returns `404` when you have no skill on that site.
+Needs `skills:read`. Returns `404` when you have no API on that site.
 
 <ParamField header="Authorization" type="string" required>
   `Bearer vd_sk_...`. See [Authentication](/api-reference/authentication).
@@ -17,31 +17,31 @@ Needs `skills:read`. Returns `404` when you have no skill on that site.
 <ResponseField name="domain" type="string">The site.</ResponseField>
 
 <ResponseField name="defaults" type="object">
-  What a new skill on this site starts with. Existing skills keep their own settings. See [Set a site's defaults](/api-reference/site-apis/update-defaults).
+  What a new API on this site starts with. Existing APIs keep their own settings. See [Set a site's defaults](/api-reference/site-apis/update-defaults).
 
   <Expandable title="properties">
     <ResponseField name="profile_id" type="string | null">The [browser profile](/concepts/logins-and-browser-profiles#browser-profiles).</ResponseField>
     <ResponseField name="login_id" type="string | null">The [saved login](/concepts/logins-and-browser-profiles#saved-logins).</ResponseField>
-    <ResponseField name="browser_type" type="string | null">The browser mode. Values are in [Run settings](/guides/run-a-skill#run-settings).</ResponseField>
-    <ResponseField name="proxy_config" type="string | null">The proxy region. Values are in [Run settings](/guides/run-a-skill#run-settings).</ResponseField>
+    <ResponseField name="browser_type" type="string | null">The browser mode. Values are in [Run settings](/guides/run-an-api#run-settings).</ResponseField>
+    <ResponseField name="proxy_config" type="string | null">The proxy region. Values are in [Run settings](/guides/run-an-api#run-settings).</ResponseField>
   </Expandable>
 </ResponseField>
 
 <ResponseField name="endpoints" type="object[]">
-  One per skill on this site.
+  One per API on this site.
 
   <Expandable title="properties">
     <ResponseField name="name" type="string">The endpoint name, such as `search_companies`. Call it with [Run an endpoint](/api-reference/site-apis/run). See [Endpoint names](/concepts/site-apis#endpoint-names).</ResponseField>
-    <ResponseField name="skill_id" type="string">The skill's id. Use it in [Rename an endpoint](/api-reference/site-apis/rename-endpoint).</ResponseField>
-    <ResponseField name="slug" type="string">The skill's slug, for every `/v1/skills/{slug}` route.</ResponseField>
-    <ResponseField name="title" type="string">The skill's name.</ResponseField>
-    <ResponseField name="description" type="string | null">What the skill does.</ResponseField>
-    <ResponseField name="inputs" type="object[]">The inputs to send, each with `name`, `type`, `required`, and optional `default` and `description`. For the full contract, call [Get a skill](/api-reference/skills/get).</ResponseField>
+    <ResponseField name="skill_id" type="string">The API's id. Use it in [Rename an endpoint](/api-reference/site-apis/rename-endpoint).</ResponseField>
+    <ResponseField name="slug" type="string">The API's slug, for every `/v1/skills/{slug}` route.</ResponseField>
+    <ResponseField name="title" type="string">The API's name.</ResponseField>
+    <ResponseField name="description" type="string | null">What the API does.</ResponseField>
+    <ResponseField name="inputs" type="object[]">The inputs to send, each with `name`, `type`, `required`, and optional `default` and `description`. For the full contract, call [Get an API](/api-reference/apis/get).</ResponseField>
     <ResponseField name="fields" type="string[]">The names of the output fields every row has.</ResponseField>
-    <ResponseField name="health_status" type="string | null">How the skill is doing right now: `healthy` (80% or more of its last 20 counted runs worked), `degraded` (50% or more), or `failing`. See [Get a skill's health](/api-reference/skills/health).</ResponseField>
+    <ResponseField name="health_status" type="string | null">How the API is doing right now: `healthy` (80% or more of its last 20 counted runs worked), `degraded` (50% or more), or `failing`. See [Get an API's health](/api-reference/apis/health).</ResponseField>
     <ResponseField name="success_rate" type="number | null">Percent (0–100) of its last 20 counted runs that worked. Runs that failed on our side or were cancelled are not counted. `null` before any counted run.</ResponseField>
     <ResponseField name="last_run_at" type="string | null">When it last ran.</ResponseField>
-    <ResponseField name="visibility" type="string">`private`, `workspace`, or `public`. See [Skills](/concepts/skills#what-a-skill-is-made-of).</ResponseField>
+    <ResponseField name="visibility" type="string">`private`, `workspace`, or `public`. See [APIs](/concepts/apis#what-a-skill-is-made-of).</ResponseField>
   </Expandable>
 </ResponseField>
 

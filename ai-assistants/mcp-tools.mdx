@@ -3,18 +3,18 @@ title: "MCP tools"
 description: "Every tool the Valendata MCP server gives your AI assistant, what it does, the scope it needs, and the API call it matches."
 ---
 
-Tool names follow the API: `list_`, `get_`, `search_`, `create_`, `update_`, `delete_`, plus one tool per skill (`skill_<slug>`) and per workflow (`workflow_<slug>`). Each tool does the same thing as the API call in its last column, so the API page has the full fields.
+Tool names follow the API: `list_`, `get_`, `search_`, `create_`, `update_`, `delete_`, plus one tool per API (`skill_<slug>`) and per workflow (`workflow_<slug>`). Each tool does the same thing as the API call in its last column, so the API page has the full fields.
 
-Each argument has one name on every tool: `skill` for a skill's slug, and `browser` (`auto`, `cloud`, or `extension`) for where it runs. Workflow tools take the workflow's `slug`. The API's spelling works too: `slug` on a skill tool reads as `skill`, and `browser_type` reads as `browser` (its `remote` as `cloud`). Sending both names with different values is refused.
+Each argument has one name on every tool: `skill` for an API's slug, and `browser` (`auto`, `cloud`, or `extension`) for where it runs. Workflow tools take the workflow's `slug`. The API's spelling works too: `slug` on an API tool reads as `skill`, and `browser_type` reads as `browser` (its `remote` as `cloud`). Sending both names with different values is refused.
 
 For how to connect, see [Connect your AI assistant](/ai-assistants/connect). For what each tool changes and costs, see [Limits and side effects](/ai-assistants/limits-and-side-effects).
 
 ## Which tools the assistant sees
 
-The assistant only sees the tools its connection's scopes allow, so the list grows with what you grant. A default assistant connection (OAuth, nothing ticked under **Optional extra access**) sees these tools, plus one tool per skill and per workflow:
+The assistant only sees the tools its connection's scopes allow, so the list grows with what you grant. A default assistant connection (OAuth, nothing ticked under **Optional extra access**) sees these tools, plus one tool per API and per workflow:
 
 - **Find**: `search_skills`, `search_workflows`, `site_status`, `request_site`.
-- **Skills**: `list_skills`, `get_skill`, `clone_skill`, `run_skill`, `run_skill_batch`, `get_batch`, `create_skill`, `get_skill_creation`, `list_skill_creations`, `improve_skill`, `get_skill_improvement`, `talk_to_skill`, `stop_skill_doctor`, `cancel_skill_creation`, `list_skill_versions`, `compare_skill_versions`, `list_batches`, `cancel_batch`, `list_skill_runs`, `list_site_apis`, `call_site_api`.
+- **APIs**: `list_skills`, `get_skill`, `clone_skill`, `run_skill`, `run_skill_batch`, `get_batch`, `create_skill`, `get_skill_creation`, `list_skill_creations`, `improve_skill`, `get_skill_improvement`, `talk_to_skill`, `stop_skill_doctor`, `cancel_skill_creation`, `list_skill_versions`, `compare_skill_versions`, `list_batches`, `cancel_batch`, `list_skill_runs`, `list_site_apis`, `call_site_api`.
 - **Logins**: `list_logins`, `list_profiles`, `get_question`, `answer_questions`.
 - **Workflows**: `list_workflows`, `get_workflow`, `get_workflow_webhook`, `clone_workflow`, `run_workflow`, `list_workflow_runs`, `list_workflow_versions`, `compare_workflow_versions`, `get_workflow_chat`.
 - **Runs and schedules**: `list_runs`, `get_run`, `cancel_run`, `resume_run`, `list_schedules`.
@@ -23,65 +23,65 @@ The assistant only sees the tools its connection's scopes allow, so the list gro
 
 `update_skill`, `delete_skill`, `delete_unused_archived_skills`, `update_from_marketplace`, `schedule_skill`, `try_skill_speed`, `use_skill_speed`, `restore_skill_version`, and `pin_skill_version` appear only with `skills:write`. `create_workflow`, `update_workflow`, `delete_workflow`, `schedule_workflow`, `restore_workflow_version`, `talk_to_workflow`, `stop_workflow_doctor`, `update_schedule`, and `delete_schedule` appear only with `workflows:write` (`update_schedule` and `delete_schedule` also with `skills:write`). `get_account`, `get_usage`, and `get_signup_email` appear only with `account:read`. `set_signup_email` needs `logins:write`, which only an API key can hold. The connected-app tools appear only with `apps:read` (`act_in_app` and `disconnect_app` only with `apps:write`). `list_followups` and `get_followup` appear only with `followups:read`, `create_followup` and `cancel_followup` only with `followups:write`. `list_jobs` and `get_job` appear only with `jobs:read`, `start_jobs` and `cancel_job` only with `jobs:write`. `list_notes` and `get_note` appear only with `notes:read`, `create_note`, `update_note`, and `delete_note` only with `notes:write`. `search_skills`, `search_workflows`, and `site_status` are listed for every connection, whatever its scopes. An API key sees the tools its own scopes allow. The tables below give each tool's scope.
 
-## Skills
+## APIs
 
 | Tool | Arguments | Scope | Same as |
 | --- | --- | --- | --- |
-| `list_skills` | optional `q`, `status` (`active` or `draft`), `category`, `archived` (`exclude`, `only`, or `include`; default `exclude`), `limit` (default 50), `cursor` | `skills:read` | [List skills](/api-reference/skills/list) |
-| `get_skill` | `skill` (slug) | `skills:read` | [Get a skill](/api-reference/skills/get) |
-| `clone_skill` | `skill` (the public skill's slug) | `skills:invoke` or `skills:write` | [Clone a skill](/api-reference/skills/clone) |
+| `list_skills` | optional `q`, `status` (`active` or `draft`), `category`, `archived` (`exclude`, `only`, or `include`; default `exclude`), `limit` (default 50), `cursor` | `skills:read` | [List APIs](/api-reference/apis/list) |
+| `get_skill` | `skill` (slug) | `skills:read` | [Get an API](/api-reference/apis/get) |
+| `clone_skill` | `skill` (the public API's slug) | `skills:invoke` or `skills:write` | [Clone an API](/api-reference/apis/clone) |
 | `update_from_marketplace` | `skill`, optional `apply` (default `false`: only check), `auto_update` (`true` or `false`: whether the copy takes each proven update by itself; leave it out to keep the setting) | `skills:write` | [Check for a marketplace update](/api-reference/versions/marketplace-update-check), [Take a marketplace update](/api-reference/versions/marketplace-update-take), `PUT /v1/skills/{slug}/marketplace-update/settings` |
-| `create_skill` | `task`, `start_url`, optional `name`, `inputs`, `output_fields`, `login_id` (a saved login from `list_logins`, to record behind a sign-in), `browser` (`auto`, `cloud`, or `extension`; default `auto`), `source` (`auto`, `api`, or `browser`; default `auto`), `api_url` (the site's API address, when known), `idempotency_key` | `skills:write`, or `skills:invoke` for an assistant (OAuth) | [Create a skill](/api-reference/skills/create) |
-| `get_skill_creation` | `creation_id` | `skills:invoke` | [Get a skill creation](/api-reference/skills/get-creation) |
-| `list_skill_creations` | optional `status`, `limit`, `cursor` | `skills:invoke` | [List skill creations](/api-reference/skills/list-creations) |
-| `cancel_skill_creation` | `creation_id` | `skills:invoke` | [Cancel a skill creation](/api-reference/skills/cancel-creation) |
-| `update_skill` | `skill`, and any [Update a skill](/api-reference/skills/update) field | `skills:write` | [Update a skill](/api-reference/skills/update) |
-| `delete_skill` | `skill`, optional `force` | `skills:write` | [Delete a skill](/api-reference/skills/delete) |
+| `create_skill` | `task`, `start_url`, optional `name`, `inputs`, `output_fields`, `login_id` (a saved login from `list_logins`, to record behind a sign-in), `browser` (`auto`, `cloud`, or `extension`; default `auto`), `source` (`auto`, `api`, or `browser`; default `auto`), `api_url` (the site's API address, when known), `idempotency_key` | `skills:write`, or `skills:invoke` for an assistant (OAuth) | [Create an API](/api-reference/apis/create) |
+| `get_skill_creation` | `creation_id` | `skills:invoke` | [Get an API creation](/api-reference/apis/get-creation) |
+| `list_skill_creations` | optional `status`, `limit`, `cursor` | `skills:invoke` | [List API creations](/api-reference/apis/list-creations) |
+| `cancel_skill_creation` | `creation_id` | `skills:invoke` | [Cancel an API creation](/api-reference/apis/cancel-creation) |
+| `update_skill` | `skill`, and any [Update an API](/api-reference/apis/update) field | `skills:write` | [Update an API](/api-reference/apis/update) |
+| `delete_skill` | `skill`, optional `force` | `skills:write` | [Delete an API](/api-reference/apis/delete) |
 | `delete_unused_archived_skills` | optional `dry_run` (default `false`) | `skills:write` | `POST /v1/skills/archived/delete-unused` |
-| `try_skill_speed` | `skill`, `tier` (`1` or `2`), optional `browser` (`auto`, `cloud` or `extension`; default `auto`), optional `webhook_url` | `skills:write` | [Try a faster tier](/api-reference/skills/try-speed) |
-| `get_skill_speed_trial` | `skill`, `trial_id` | `skills:read` | [Get a speed trial](/api-reference/skills/get-speed-trial) |
-| `use_skill_speed` | `skill`, `tier` (`1`, `2`, `3`, or `null` for automatic) | `skills:write` | [Use a tier](/api-reference/skills/use-speed) |
+| `try_skill_speed` | `skill`, `tier` (`1` or `2`), optional `browser` (`auto`, `cloud` or `extension`; default `auto`), optional `webhook_url` | `skills:write` | [Try a faster tier](/api-reference/apis/try-speed) |
+| `get_skill_speed_trial` | `skill`, `trial_id` | `skills:read` | [Get a speed trial](/api-reference/apis/get-speed-trial) |
+| `use_skill_speed` | `skill`, `tier` (`1`, `2`, `3`, or `null` for automatic) | `skills:write` | [Use a tier](/api-reference/apis/use-speed) |
 | `list_skill_versions` | `skill`, optional `limit`, `cursor` | `skills:read` | [List versions](/api-reference/versions/list) |
 | `compare_skill_versions` | `skill`, `a`, `b` (version numbers) | `skills:read` | [Compare two versions](/api-reference/versions/diff) |
 | `restore_skill_version` | `skill`, `version`, optional `force` (restore one rejected when it was checked) | `skills:write` | [Restore a version](/api-reference/versions/restore) |
 | `pin_skill_version` | `skill`, `version` (`null` unpins) | `skills:write` | [Pin a version](/api-reference/versions/pin) |
 
-`get_skill` lists the skill's [available inputs](/concepts/skills#available-inputs) in its text, each with how it acts and whether it is on, for example `Available inputs: department (filter, off), q (request, on).` To turn one on, the assistant sends that entry from `available_inputs` in `update_skill`'s `inputs.add`; to turn it off, its name in `inputs.remove`. `update_skill` also changes an output field's type with `outputs.update`, and sets `row_key`, the fields that tell rows apart when runs are compared (see [Only what's new](/guides/schedule#only-whats-new)). See [Update a skill](/api-reference/skills/update#inputs).
+`get_skill` lists the API's [available inputs](/concepts/apis#available-inputs) in its text, each with how it acts and whether it is on, for example `Available inputs: department (filter, off), q (request, on).` To turn one on, the assistant sends that entry from `available_inputs` in `update_skill`'s `inputs.add`; to turn it off, its name in `inputs.remove`. `update_skill` also changes an output field's type with `outputs.update`, and sets `row_key`, the fields that tell rows apart when runs are compared (see [Only what's new](/guides/schedule#only-whats-new)). See [Update an API](/api-reference/apis/update#inputs).
 
-`delete_unused_archived_skills` clears your **Archive**: it deletes every archived skill you own that nothing uses. A skill that a workflow, a schedule, an API key, or the marketplace still uses is kept, and the answer says what uses it. Live skills, drafts, and other people's skills are never touched, and runs are kept. It cannot be undone, so the assistant calls it with `dry_run: true` first, shows you what would go, and deletes only on your yes.
+`delete_unused_archived_skills` clears your **Archive**: it deletes every archived API you own that nothing uses. An API that a workflow, a schedule, an API key, or the marketplace still uses is kept, and the answer says what uses it. Live APIs, drafts, and other people's APIs are never touched, and runs are kept. It cannot be undone, so the assistant calls it with `dry_run: true` first, shows you what would go, and deletes only on your yes.
 
-Over OAuth, `skills:invoke` lets an assistant run skills and also create and improve them (`create_skill`, `get_skill_creation`, `list_skill_creations`, `improve_skill`, `get_skill_improvement`, `talk_to_skill`). Changing, deleting, and scheduling skills need `skills:write`, which you tick on the consent screen under **Optional extra access** ("Create, edit and delete your skills"). It is never granted by default.
+Over OAuth, `skills:invoke` lets an assistant run APIs and also create and improve them (`create_skill`, `get_skill_creation`, `list_skill_creations`, `improve_skill`, `get_skill_improvement`, `talk_to_skill`). Changing, deleting, and scheduling APIs need `skills:write`, which you tick on the consent screen under **Optional extra access** ("Create, edit and delete your APIs"). It is never granted by default.
 
-`create_skill` answers at once. While the creation is `queued`, `recording`, or `validating`, the assistant calls `get_skill_creation` about every 30 seconds and passes on its `progress` line. A `queued` creation may be waiting for a free browser; nothing is charged while it waits. When the site has an open API, the skill is built on it with no browser, and the result's `source` is `api`. It stops at `ready`, `needs_fix`, or `failed` and follows `next_step`. On `needs_fix` the draft is fixed with `improve_skill`, not created again. Once it is `ready`, the assistant runs it with `run_skill`. See [Create a skill](/guides/create-a-skill#from-a-sentence).
+`create_skill` answers at once. While the creation is `queued`, `recording`, or `validating`, the assistant calls `get_skill_creation` about every 30 seconds and passes on its `progress` line. A `queued` creation may be waiting for a free browser; nothing is charged while it waits. When the site has an open API, the API is built on it with no browser, and the result's `source` is `api`. It stops at `ready`, `needs_fix`, or `failed` and follows `next_step`. On `needs_fix` the draft is fixed with `improve_skill`, not created again. Once it is `ready`, the assistant runs it with `run_skill`. See [Create an API](/guides/create-an-api#from-a-sentence).
 
-### A tool for each of your most used skills: `skill_<slug>`
+### A tool for each of your most used APIs: `skill_<slug>`
 
-Your 20 most used skills (the most recently run first, then the most run) are each their own tool, named `skill_` plus its slug. Every other skill runs with `run_skill` by slug: find it with `search_skills` or `list_skills`. This keeps the assistant's tool list short however many skills you have, so it does not fill the assistant's memory before it starts. A call to any skill's own tool still works, listed or not. A skill with the slug `austin-dentists` becomes `skill_austin-dentists`. The list holds skills you own and skills shared into your workspaces. A marketplace skill appears here once you clone it.
+Your 20 most used APIs (the most recently run first, then the most run) are each their own tool, named `skill_` plus its slug. Every other API runs with `run_skill` by slug: find it with `search_skills` or `list_skills`. This keeps the assistant's tool list short however many APIs you have, so it does not fill the assistant's memory before it starts. A call to any API's own tool still works, listed or not. An API with the slug `austin-dentists` becomes `skill_austin-dentists`. The list holds APIs you own and APIs shared into your workspaces. A marketplace API appears here once you clone it.
 
 Each tool has:
 
-- **A description**: what the skill does, a short track record (runs, recent success rate, typical time and row count, the last error, and its [speed](/api-reference/skills/speed) when it is faster than a browser), and what a run usually costs, for example "About 6 credits (\$0.06) per run." See [Price](/api-reference/skills/get#price).
-- **An input schema**: the skill's own inputs, plus optional `max_results` (0–500, `0` for the whole list), `version`, `browser`, `idempotency_key`, `max_age`, `details`, `detail`, `fields`, `start_page`, `changes_since`, `delivery`, and `watch` (see [Run results](#run-results)). A skill input with the same name as one of these stays the skill's input.
+- **A description**: what the API does, a short track record (runs, recent success rate, typical time and row count, the last error, and its [speed](/api-reference/apis/speed) when it is faster than a browser), and what a run usually costs, for example "About 6 credits (\$0.06) per run." See [Price](/api-reference/apis/get#price).
+- **An input schema**: the API's own inputs, plus optional `max_results` (0–500, `0` for the whole list), `version`, `browser`, `idempotency_key`, `max_age`, `details`, `detail`, `fields`, `start_page`, `changes_since`, `delivery`, and `watch` (see [Run results](#run-results)). An API input with the same name as one of these stays the API's input.
 - **An output schema**: the row shape, so the assistant can rely on field names.
 
-Listing needs `skills:read`. Calling needs `skills:invoke`. It works like [Run a skill and wait](/api-reference/runs/run-skill), with the wait described in [Run results](#run-results). The list is rebuilt each time the assistant refreshes it, so a new skill shows up on the next refresh.
+Listing needs `skills:read`. Calling needs `skills:invoke`. It works like [Run an API and wait](/api-reference/runs/run-api), with the wait described in [Run results](#run-results). The list is rebuilt each time the assistant refreshes it, so a new API shows up on the next refresh.
 
-`run_skill` (`slug` or id, optional `inputs`, `max_results`, `version`, `browser`, `idempotency_key`, `max_age`, `details`, `detail`, `fields`, `changes_since`, `delivery`, `watch`) runs any skill you can run, the same way. Use it for a skill created or fixed in this chat: the assistant's tool list only refreshes when a new chat starts. The owner can also test-run a `needs_fix` draft with it.
+`run_skill` (`slug` or id, optional `inputs`, `max_results`, `version`, `browser`, `idempotency_key`, `max_age`, `details`, `detail`, `fields`, `changes_since`, `delivery`, `watch`) runs any API you can run, the same way. Use it for an API created or fixed in this chat: the assistant's tool list only refreshes when a new chat starts. The owner can also test-run a `needs_fix` draft with it.
 
-`run_skill` does not run a public marketplace skill you have not cloned. It answers `not_found` with `'<slug>' is a public marketplace skill you have not cloned. Clone it first with clone_skill(skill="<slug>"), then run the copy's slug.` and `next_step` set to `clone_skill(skill="<slug>")`.
+`run_skill` does not run a public marketplace API you have not cloned. It answers `not_found` with `'<slug>' is a public marketplace skill you have not cloned. Clone it first with clone_skill(skill="<slug>"), then run the copy's slug.` and `next_step` set to `clone_skill(skill="<slug>")`.
 
 ## Marketplace
 
 | Tool | Arguments | Scope | Same as |
 | --- | --- | --- | --- |
-| `search_skills` | `query` (the task, in plain words), optional `site`, `category`, `limit` | None. With `skills:read` it also searches your own skills and your workspaces'. | [Find a skill for a task](/api-reference/marketplace/search) |
-| `search_workflows` | `query` (the task, in plain words), optional `limit` | None. With `workflows:read` it also searches your own workflows and your workspaces'. | [Find a skill for a task](/api-reference/marketplace/search#workflows) with `kind=workflow` |
+| `search_skills` | `query` (the task, in plain words), optional `site`, `category`, `limit` | None. With `skills:read` it also searches your own APIs and your workspaces'. | [Find an API for a task](/api-reference/marketplace/search) |
+| `search_workflows` | `query` (the task, in plain words), optional `limit` | None. With `workflows:read` it also searches your own workflows and your workspaces'. | [Find an API for a task](/api-reference/marketplace/search#workflows) with `kind=workflow` |
 
-Its structured content is the API's answer, with each skill's `sample_rows` and `clone_url`. Its text lists one skill per line: the slug, name and site, "About N credits (\$X) per run", its [track record](/guides/use-the-marketplace#track-record) (for a public skill, for example "track record: Working: worked 18 of the last 20 runs (90%) · typical run 6.2 s · last worked 2 h ago · checked 2 h ago"; for your own private skill, what percent of its last 20 runs worked), and its inputs (`*` marks a required one). A skill that is not yours ends with "Not yours: clone it first." The text ends with how to run yours, `run_skill(skill=...)`, and how to clone the others, `clone_skill(skill=...)`, or, when nothing does the task exactly, the hint that `create_skill` can record it.
+Its structured content is the API's answer, with each API's `sample_rows` and `clone_url`. Its text lists one API per line: the slug, name and site, "About N credits (\$X) per run", its [track record](/guides/use-the-marketplace#track-record) (for a public API, for example "track record: Working: worked 18 of the last 20 runs (90%) · typical run 6.2 s · last worked 2 h ago · checked 2 h ago"; for your own private API, what percent of its last 20 runs worked), and its inputs (`*` marks a required one). An API that is not yours ends with "Not yours: clone it first." The text ends with how to run yours, `run_skill(skill=...)`, and how to clone the others, `clone_skill(skill=...)`, or, when nothing does the task exactly, the hint that `create_skill` can record it.
 
-An assistant can read everything public about a marketplace skill: its inputs, sample rows, price, and health. It runs only its own skills and its workspaces'. To use a marketplace skill:
+An assistant can read everything public about a marketplace API: its inputs, sample rows, price, and health. It runs only its own APIs and its workspaces'. To use a marketplace API:
 
-1. Find it with `search_skills`. Read its inputs, `sample_rows`, price, and track record, or call `get_skill` for the full contract. The text of `get_skill` has the same "Track record:" line for a public skill.
+1. Find it with `search_skills`. Read its inputs, `sample_rows`, price, and track record, or call `get_skill` for the full contract. The text of `get_skill` has the same "Track record:" line for a public API.
 2. Copy it with `clone_skill`. Cloning is free. The answer says `Cloned <slug> as <new slug>. Run it with run_skill(skill="<new slug>").`
 3. Run the copy with `run_skill` and its new slug.
 
@@ -99,22 +99,22 @@ An assistant can read everything public about a marketplace skill: its inputs, s
 | `site_status` | `url_or_domain` | None | [Get a site](/api-reference/sites/get) |
 | `request_site` | `url`, optional `wanted` (what you wanted to do there), `run_id` | `skills:write`, or `skills:invoke` for an assistant (OAuth) | [Create a site request](/api-reference/sites/create-request) |
 
-The assistant checks a site with `site_status` before building a skill for it or after a run on it fails, and asks for a fix with `request_site`, passing the failed `run_id`. What a site's status means and what happens to a request: [When a site does not work](/guides/when-a-site-does-not-work).
+The assistant checks a site with `site_status` before building an API for it or after a run on it fails, and asks for a fix with `request_site`, passing the failed `run_id`. What a site's status means and what happens to a request: [When a site does not work](/guides/when-a-site-does-not-work).
 
 ## Site APIs
 
-Your skills grouped by website, each one an endpoint you call by name. What they are: [Site APIs](/concepts/site-apis).
+Your APIs grouped by website, each one an endpoint you call by name. What they are: [Site APIs](/concepts/site-apis).
 
 | Tool | Arguments | Scope | Same as |
 | --- | --- | --- | --- |
 | `list_site_apis` | none | `skills:read` | [List your site APIs](/api-reference/site-apis/list) |
 | `call_site_api` | `domain`, `endpoint`, optional `inputs`, `max_results` | `skills:invoke` | [Run an endpoint](/api-reference/site-apis/run) |
 
-`call_site_api` runs the skill behind that endpoint, the same as `run_skill`, and answers the same way. See [Run results](#run-results).
+`call_site_api` runs the API behind that endpoint, the same as `run_skill`, and answers the same way. See [Run results](#run-results).
 
 ## Web pages
 
-Read any public page, site or search without a skill. Every call spends credits like the [Web API](/api-reference/web-api).
+Read any public page, site or search without an API. Every call spends credits like the [Web API](/api-reference/web-api).
 
 | Tool | Arguments | Scope | Same as |
 | --- | --- | --- | --- |
@@ -127,15 +127,15 @@ Read any public page, site or search without a skill. Every call spends credits 
 | `get_extract` | `id` | `web:read` | `GET /v2/extract/{id}` |
 | `list_web_calls` | `kind`, `limit`, `before` | `web:read` | `GET /v2/activity` |
 
-Over HTTP a JSON format is `{"type": "json", "schema": …}` inside `formats`. For the tool, send `"json"` in `formats` and the schema in `jsonOptions`. They read pages as a logged-out visitor; for data behind a login, use a skill with a saved login.
+Over HTTP a JSON format is `{"type": "json", "schema": …}` inside `formats`. For the tool, send `"json"` in `formats` and the schema in `jsonOptions`. They read pages as a logged-out visitor; for data behind a login, use an API with a saved login.
 
 ## Many inputs at once: batches
 
-A batch runs one skill once per input set, over a list of up to 10,000, a few at a time, in the background.
+A batch runs one API once per input set, over a list of up to 10,000, a few at a time, in the background.
 
 | Tool | Arguments | Scope | Same as |
 | --- | --- | --- | --- |
-| `run_skill_batch` | `skill`, `inputs` (one object of the skill's inputs per run, 1–10,000), optional `max_results_per_input` (1–500), `concurrency` (1–100, capped at your account's limit), `label`, `allow_partial` (default `false`) | `skills:invoke` | `POST /v1/skills/{slug}/batches` |
+| `run_skill_batch` | `skill`, `inputs` (one object of the API's inputs per run, 1–10,000), optional `max_results_per_input` (1–500), `concurrency` (1–100, capped at your account's limit), `label`, `allow_partial` (default `false`) | `skills:invoke` | `POST /v1/skills/{slug}/batches` |
 | `get_batch` | `batch_id`, optional `rows` (default `false`), `limit` (rows per page, 1–100, default 25), `cursor` | `runs:read` | `GET /v1/batches/{batch_id}`, and `GET /v1/batches/{batch_id}/rows` with `rows: true` |
 | `list_batches` | optional `skill`, `open` (default `false`), `limit` (1–100, default 25), `cursor` | `runs:read` | [List batches](/api-reference/batches/list) |
 | `cancel_batch` | `batch_id` | `skills:invoke` | [Cancel a batch](/api-reference/batches/cancel) |
@@ -148,14 +148,14 @@ The assistant polls `get_batch` until its status is no longer `queued` or `runni
 
 | Tool | Arguments | Scope | Same as |
 | --- | --- | --- | --- |
-| `list_runs` | optional `kind` (`skill` or `workflow`), `status`, `limit` (1–100, default 50), `cursor` | `runs:read` (skill runs), `workflows:read` (workflow runs) | [List runs](/api-reference/runs/list) |
-| `list_skill_runs` | `skill`, optional `status`, `since`, `limit`, `cursor` | `runs:read` | [List skill runs](/api-reference/runs/list-skill-runs) |
+| `list_runs` | optional `kind` (`skill` or `workflow`), `status`, `limit` (1–100, default 50), `cursor` | `runs:read` (API runs), `workflows:read` (workflow runs) | [List runs](/api-reference/runs/list) |
+| `list_skill_runs` | `skill`, optional `status`, `since`, `limit`, `cursor` | `runs:read` | [List API runs](/api-reference/runs/list-api-runs) |
 | `list_workflow_runs` | `slug`, optional `status`, `source`, `since`, `until`, `limit`, `cursor` | `workflows:read` | [List workflow runs](/api-reference/runs/list-workflow-runs) |
-| `get_run` | `run_id` (skill or workflow run), optional `offset`, `limit`, `fields`, `detail`, `changes` | `runs:read` (skill run) or `workflows:read` (workflow run) | [Get a run](/api-reference/runs/get) |
+| `get_run` | `run_id` (API or workflow run), optional `offset`, `limit`, `fields`, `detail`, `changes` | `runs:read` (API run) or `workflows:read` (workflow run) | [Get a run](/api-reference/runs/get) |
 | `cancel_run` | `run_id` | `skills:invoke` or `workflows:invoke` | [Cancel a run](/api-reference/runs/cancel) |
 | `resume_run` | `run_id` (a workflow run), optional `idempotency_key` | `workflows:invoke` | [Resume a run](/api-reference/runs/resume) |
 
-`get_run_status` and `list_recent_runs` are gone. Use `get_run` for any run, `list_runs` for every run you started, and `list_skill_runs` or `list_workflow_runs` for one skill's or workflow's.
+`get_run_status` and `list_recent_runs` are gone. Use `get_run` for any run, `list_runs` for every run you started, and `list_skill_runs` or `list_workflow_runs` for one API's or workflow's.
 
 `resume_run` carries a failed, paused, or cancelled workflow run on: a new run that skips the steps already done. It answers at once with the new `run_id`, and `next_step` says when to read it with `get_run`. It is charged like a run.
 
@@ -173,18 +173,18 @@ A client that sends a `progressToken` gets a progress notification about every 1
 
 ### MCP Tasks
 
-A client on a current MCP protocol version that declares the MCP Tasks extension (`io.modelcontextprotocol/tasks`) in its capabilities gets a task instead of a wait from `skill_<slug>`, `run_skill`, `call_site_api`, `workflow_<slug>`, `run_workflow`, `create_skill`, `improve_skill`, `try_skill_speed`, `run_skill_batch`, `crawl_site`, and `extract_data`, and from `talk_to_skill` when its answer started a repair that is still running (the task is that repair, with the skill's answer as its `statusMessage`). The call answers at once with `resultType: "task"` and a task:
+A client on a current MCP protocol version that declares the MCP Tasks extension (`io.modelcontextprotocol/tasks`) in its capabilities gets a task instead of a wait from `skill_<slug>`, `run_skill`, `call_site_api`, `workflow_<slug>`, `run_workflow`, `create_skill`, `improve_skill`, `try_skill_speed`, `run_skill_batch`, `crawl_site`, and `extract_data`, and from `talk_to_skill` when its answer started a repair that is still running (the task is that repair, with the API's answer as its `statusMessage`). The call answers at once with `resultType: "task"` and a task:
 
 | Field | What it is |
 | --- | --- |
-| `taskId` | The work's own id: the skill run id (`run_…`), the workflow run id with `wfrun_` in front, the creation id, the improvement id, the speed trial id (`st_…`), the batch id (`bat_…`), or the crawl or extract id with `wj_` in front. |
+| `taskId` | The work's own id: the API run id (`run_…`), the workflow run id with `wfrun_` in front, the creation id, the improvement id, the speed trial id (`st_…`), the batch id (`bat_…`), or the crawl or extract id with `wj_` in front. |
 | `status` | `working` while it goes, then `completed` or `cancelled`. |
 | `statusMessage` | One plain line, such as "Austin dentists is running." |
 | `pollIntervalMs` | How often to poll: 5000 (5 seconds). |
 | `createdAt`, `lastUpdatedAt` | When it started and last changed. |
 | `ttlMs` | `null`: the task is kept, so you can read it later. |
 
-Poll with `tasks/get` and the `taskId`. Once `status` is `completed`, its `result` is the same tool result the call would have given without the extension, including a run that failed, which still ends as `completed` with `status: "failed"` in its result. `tasks/cancel` stops a skill run, a workflow run, a speed trial, a batch, a crawl or an extract, and a skill creation while it is still recording. An improvement cannot be stopped once it has started. A stopped speed trial ends as `cancelled` and its skill stays on the tier it uses. A task is visible only to the person who started it; any other id answers `Unknown task`. Nothing here asks the client for input, so `tasks/update` is refused.
+Poll with `tasks/get` and the `taskId`. Once `status` is `completed`, its `result` is the same tool result the call would have given without the extension, including a run that failed, which still ends as `completed` with `status: "failed"` in its result. `tasks/cancel` stops an API run, a workflow run, a speed trial, a batch, a crawl or an extract, and an API creation while it is still recording. An improvement cannot be stopped once it has started. A stopped speed trial ends as `cancelled` and its API stays on the tier it uses. A task is visible only to the person who started it; any other id answers `Unknown task`. Nothing here asks the client for input, so `tasks/update` is refused.
 
 A client that does not declare the extension gets the 75-second wait above, the same as always. Every long tool's answer then carries `next_step`: the exact tool call that reads it and how long to wait. See [Hearing when a long job is done](/concepts/long-jobs).
 
@@ -192,32 +192,32 @@ A client that does not declare the extension gets the 75-second wait above, the 
 
 The run, schedule, and `create_skill` tools take an optional `browser`:
 
-- `auto` (default): the skill's own browser, else the cloud browser. In a workflow, each browser step uses its own, so steps may differ.
+- `auto` (default): the API's own browser, else the cloud browser. In a workflow, each browser step uses its own, so steps may differ.
 - `cloud`: the Valendata cloud browser.
 - `extension`: your own Chrome with the Valendata extension. It must be connected, and it uses that Chrome's own sign-ins, which may be a different account. The assistant uses it only when you chose it.
 
-The browser never changes by itself. When the cloud browser is paused, the call is refused with `cloud_browser_paused` and nothing is charged; the assistant tells you why and asks before calling again with `extension`. When your Chrome is not connected, the call is refused with `extension_not_connected`. A skill that signs in with a saved login or browser profile runs only on its own browser. More on where skills run: [Skills](/concepts/skills#where-a-skill-runs).
+The browser never changes by itself. When the cloud browser is paused, the call is refused with `cloud_browser_paused` and nothing is charged; the assistant tells you why and asks before calling again with `extension`. When your Chrome is not connected, the call is refused with `extension_not_connected`. An API that signs in with a saved login or browser profile runs only on its own browser. More on where APIs run: [APIs](/concepts/apis#where-an-api-runs).
 
 ### Retry safely: `idempotency_key`
 
-All four run tools take an optional `idempotency_key` (1–255 characters). Calling again with the same key returns the run that key first started, in its current state, with `idempotent_replay: true`. It never starts a second paid run. A key already used for a different skill or workflow is refused with `conflict`. This is the API's `Idempotency-Key`; see [Idempotency](/api-reference/pagination-and-idempotency#idempotency).
+All four run tools take an optional `idempotency_key` (1–255 characters). Calling again with the same key returns the run that key first started, in its current state, with `idempotent_replay: true`. It never starts a second paid run. A key already used for a different API or workflow is refused with `conflict`. This is the API's `Idempotency-Key`; see [Idempotency](/api-reference/pagination-and-idempotency#idempotency).
 
 ### Reuse a recent answer: `max_age`
 
-Skill tools and `run_skill` take an optional `max_age` (seconds, 0–86400). When you ran the same skill with the same inputs within that time, the run is answered at once from that run's rows, for a share of the price. Leave it out to always run. See [Cached answers](/api-reference/runs/run-skill#cached-answers).
+API tools and `run_skill` take an optional `max_age` (seconds, 0–86400). When you ran the same API with the same inputs within that time, the run is answered at once from that run's rows, for a share of the price. Leave it out to always run. See [Cached answers](/api-reference/runs/run-api#cached-answers).
 
 ### Only what's new
 
-Skill tools and `run_skill` take `changes_since` (`last` or a run id), `delivery` (`all`, `new`, or `changes`), and `watch` (such as `["price:down"]`); `schedule_skill` and `update_schedule` take `delivery`, `notify_on`, `watch`, and `webhook_url`. The answer and `get_run` then carry `changes`, and `get_run` with `changes: true` returns every new, changed, and removed row. What these mean and how runs are compared: [Only what's new](/guides/schedule#only-whats-new).
+API tools and `run_skill` take `changes_since` (`last` or a run id), `delivery` (`all`, `new`, or `changes`), and `watch` (such as `["price:down"]`); `schedule_skill` and `update_schedule` take `delivery`, `notify_on`, `watch`, and `webhook_url`. The answer and `get_run` then carry `changes`, and `get_run` with `changes: true` returns every new, changed, and removed row. What these mean and how runs are compared: [Only what's new](/guides/schedule#only-whats-new).
 
-### What a skill run answers
+### What an API run answers
 
-A skill run's answer (from a skill tool, `run_skill`, or `get_run`) holds only what the assistant needs to act on:
+An API run's answer (from an API tool, `run_skill`, or `get_run`) holds only what the assistant needs to act on:
 
 | Field | What it is |
 | --- | --- |
 | `run_id` | The run's id. |
-| `skill` | The skill's slug. |
+| `skill` | The API's slug. |
 | `status` | `queued`, `running`, `success`, `partial`, `failed`, or `cancelled`. See [Runs](/concepts/runs#status). |
 | `count` | Rows the run produced in all. |
 | `rows` | One page of those rows. |
@@ -228,16 +228,16 @@ A skill run's answer (from a skill tool, `run_skill`, or `get_run`) holds only w
 | `diagnosis_summary` | Why rows came back short, in one line. |
 | `next_step` | What to do next, in plain words. |
 
-It also has `suggested_hint_examples` (hints for `improve_skill`) when there are some, `type_notes` when some values were kept as printed (see [Output field types](/concepts/skills#output-field-types)), and `idempotent_replay: true` on a replay. `get_run` adds `kind` (`skill` or `workflow`). A workflow run answers its own fields (`outputs`, `steps`, and the rest; statuses `pending`, `running`, `waiting_for_human`, `completed`, `failed`, `cancelled`), with each final step's rows paged the same way and `has_more`, `next_offset`, and `next_step` added.
+It also has `suggested_hint_examples` (hints for `improve_skill`) when there are some, `type_notes` when some values were kept as printed (see [Output field types](/concepts/apis#output-field-types)), and `idempotent_replay: true` on a replay. `get_run` adds `kind` (`skill` or `workflow`). A workflow run answers its own fields (`outputs`, `steps`, and the rest; statuses `pending`, `running`, `waiting_for_human`, `completed`, `failed`, `cancelled`), with each final step's rows paged the same way and `has_more`, `next_offset`, and `next_step` added.
 
 ### Less or more: `detail`, `details`, `fields`, `offset`, `limit`
 
 | Argument | On | What it does |
 | --- | --- | --- |
-| `detail` | skill tools, `run_skill`, `get_run` | `summary` (default): the fields above. `full`: everything a skill run recorded, as [Get a run](/api-reference/runs/get) returns it (timings, cost estimates, field checks). |
-| `details` | skill tools, `run_skill` | `true` (default): each row also has `details`, everything else the site had for it, under the site's own names. `false`: only the skill's own fields, for smaller answers. Not the same as `detail`. |
-| `start_page` | skill tools | Start further into a paged list: a page number, or the `next_page` an earlier answer gave. |
-| `fields` | skill tools, `run_skill`, `get_run` | Only these row columns, for example `["name", "phone"]`. A `price` field's `<field>_currency` comes with it. An unknown name is refused with `invalid_arguments`, and `details.valid_fields` lists the valid ones. |
+| `detail` | API tools, `run_skill`, `get_run` | `summary` (default): the fields above. `full`: everything an API run recorded, as [Get a run](/api-reference/runs/get) returns it (timings, cost estimates, field checks). |
+| `details` | API tools, `run_skill` | `true` (default): each row also has `details`, everything else the site had for it, under the site's own names. `false`: only the API's own fields, for smaller answers. Not the same as `detail`. |
+| `start_page` | API tools | Start further into a paged list: a page number, or the `next_page` an earlier answer gave. |
+| `fields` | API tools, `run_skill`, `get_run` | Only these row columns, for example `["name", "phone"]`. A `price` field's `<field>_currency` comes with it. An unknown name is refused with `invalid_arguments`, and `details.valid_fields` lists the valid ones. |
 | `offset` | `get_run` | First row to return. Default `0`. |
 | `limit` | `get_run` | Rows per page. Default `100`, max `500`. |
 
@@ -251,27 +251,27 @@ Every run is also a resource at `valendata://runs/{run_id}`, with optional `?off
 
 | Tool | Arguments | Scope | Same as |
 | --- | --- | --- | --- |
-| `improve_skill` | `skill`, optional `mode` (`fix`, `add_fields`, `relearn_details`, `relearn_steps`, or `rebuild`; default `fix`), `feedback` (needed for `fix` and `add_fields`), optional `fields`, `example_input`, `browser` (`auto`, `cloud`, or `extension`; default `auto`: where the skill runs), `idempotency_key` | `skills:write`, or `skills:invoke` for an assistant (OAuth) | [Improve a skill](/api-reference/improvements/improve) |
+| `improve_skill` | `skill`, optional `mode` (`fix`, `add_fields`, `relearn_details`, `relearn_steps`, or `rebuild`; default `fix`), `feedback` (needed for `fix` and `add_fields`), optional `fields`, `example_input`, `browser` (`auto`, `cloud`, or `extension`; default `auto`: where the API runs), `idempotency_key` | `skills:write`, or `skills:invoke` for an assistant (OAuth) | [Improve an API](/api-reference/improvements/improve) |
 | `get_skill_improvement` | `improvement_id` | `skills:invoke` | [Get an improvement](/api-reference/improvements/get) |
-| `talk_to_skill` | `skill`, `message` (plain words, up to 2,000 characters) | `skills:write`, or `skills:invoke` for an assistant (OAuth) | [Talk to a skill](/api-reference/improvements/talk) |
-| `stop_skill_doctor` | `skill` | `skills:write`, or `skills:invoke` for an assistant (OAuth) | [Stop a skill's doctor](/api-reference/improvements/stop) |
+| `talk_to_skill` | `skill`, `message` (plain words, up to 2,000 characters) | `skills:write`, or `skills:invoke` for an assistant (OAuth) | [Talk to an API](/api-reference/improvements/talk) |
+| `stop_skill_doctor` | `skill` | `skills:write`, or `skills:invoke` for an assistant (OAuth) | [Stop an API's doctor](/api-reference/improvements/stop) |
 
-What each mode is for: [Improve a skill](/guides/improve-a-skill). `rebuild` is for the skill's owner and is not charged: it checks every output field against the site again, for a run that returns wrong values marked as success, and makes a new version only when every field is proven.
+What each mode is for: [Improve an API](/guides/improve-an-api). `rebuild` is for the API's owner and is not charged: it checks every output field against the site again, for a run that returns wrong values marked as success, and makes a new version only when every field is proven.
 
-`talk_to_skill` is the easy way when the assistant does not know which mode fits: the skill reads its own runs and decides. It answers within about a minute; a repair it starts carries on and is posted to the skill's chat in the app.
+`talk_to_skill` is the easy way when the assistant does not know which mode fits: the API reads its own runs and decides. It answers within about a minute; a repair it starts carries on and is posted to the API's chat in the app.
 
-When a skill run comes back short, its answer has `diagnosis_summary` and `suggested_hint_examples` the assistant can pass as `feedback`. See [Improve a skill](/guides/improve-a-skill).
+When an API run comes back short, its answer has `diagnosis_summary` and `suggested_hint_examples` the assistant can pass as `feedback`. See [Improve an API](/guides/improve-an-api).
 
 ## Schedules
 
-A skill or workflow has one schedule. Skill schedule ids start with `sklsch_`, workflow ones with `wfsch_`.
+An API or workflow has one schedule. API schedule ids start with `sklsch_`, workflow ones with `wfsch_`.
 
 | Tool | Arguments | Scope | Same as |
 | --- | --- | --- | --- |
 | `list_schedules` | optional `kind` (`skill` or `workflow`), `workflow` | `skills:read` / `workflows:read` | [List schedules](/api-reference/schedules/list) |
-| `schedule_skill` | `skill`, `cron` or `every`, optional `timezone`, `inputs`, `browser`, `max_results`, `enabled`, `delivery`, `notify_on`, `watch`, `webhook_url` | `skills:write` | [Schedule a skill](/api-reference/schedules/create-skill-schedule) |
+| `schedule_skill` | `skill`, `cron` or `every`, optional `timezone`, `inputs`, `browser`, `max_results`, `enabled`, `delivery`, `notify_on`, `watch`, `webhook_url` | `skills:write` | [Schedule an API](/api-reference/schedules/create-api-schedule) |
 | `schedule_workflow` | `slug`, `cron` or `every`, optional `timezone`, `inputs`, `browser`, `enabled` | `workflows:write` (+ `workflows:invoke` to switch on) | [Schedule a workflow](/api-reference/schedules/create-workflow-schedule) |
-| `update_schedule` | `schedule_id`, optional `cron`, `every`, `timezone`, `inputs`, `browser`, `enabled`, and for a skill schedule `max_results`, `delivery`, `notify_on`, `watch`, `webhook_url` | `skills:write` / `workflows:write` | [Update a schedule](/api-reference/schedules/update) |
+| `update_schedule` | `schedule_id`, optional `cron`, `every`, `timezone`, `inputs`, `browser`, `enabled`, and for an API schedule `max_results`, `delivery`, `notify_on`, `watch`, `webhook_url` | `skills:write` / `workflows:write` | [Update a schedule](/api-reference/schedules/update) |
 | `delete_schedule` | `schedule_id` | `skills:write` / `workflows:write` | [Delete a schedule](/api-reference/schedules/delete) |
 
 A scheduled run whose browser is not available fails with the reason, and you are told. It never moves to the other browser by itself. See [Which browser](#which-browser).
@@ -294,7 +294,7 @@ A scheduled run whose browser is not available fails with the reason, and you ar
 | `stop_workflow_doctor` | `slug` | `workflows:write` | [Stop a workflow's doctor](/api-reference/workflows/stop-doctor) |
 | `get_workflow_webhook` | `slug`, optional `create` (default `false`), `deliveries` (0–20, default 5) | `workflows:read` (`create` and the full URL need `workflows:write`; `create` also `workflows:invoke`) | `GET /v1/workflows/{slug}/webhook` (`POST` with `create`), and its deliveries. See [Start a workflow from a webhook](/guides/start-from-a-webhook) |
 
-`create_workflow` with `task` builds the workflow from your skills in a few minutes and tests it once: the assistant polls `get_workflow` until `build.state` is `tested`, `needs_you`, or `failed`, and `build.said` says what was tested and what it costs. With `steps` the graph is checked and saved, not run; an error lists every problem and nothing is saved. Send `task` or `steps`, not both.
+`create_workflow` with `task` builds the workflow from your APIs in a few minutes and tests it once: the assistant polls `get_workflow` until `build.state` is `tested`, `needs_you`, or `failed`, and `build.said` says what was tested and what it costs. With `steps` the graph is checked and saved, not run; an error lists every problem and nothing is saved. Send `task` or `steps`, not both.
 
 `app_trigger` starts the workflow when something happens in a connected app: `{app, trigger, config}` sets it (for example `app: "gmail"`), `{enabled}` alone pauses or resumes it, and `null` removes it. Each event starts a run that spends credits.
 
@@ -363,7 +363,7 @@ Nothing wakes the assistant. `create_followup` answers at once with the follow-u
 
 ## Background jobs
 
-Run skills and workflows in the background, one or several at once, and see what your in-app agents left running. What jobs are, job groups, and limits: [Background jobs](/concepts/background-jobs). To run one skill over a long list of inputs, use a [batch](#many-inputs-at-once-batches) instead.
+Run APIs and workflows in the background, one or several at once, and see what your in-app agents left running. What jobs are, job groups, and limits: [Background jobs](/concepts/background-jobs). To run one API over a long list of inputs, use a [batch](#many-inputs-at-once-batches) instead.
 
 | Tool | Arguments | Scope | Same as |
 | --- | --- | --- | --- |
@@ -372,7 +372,7 @@ Run skills and workflows in the background, one or several at once, and see what
 | `get_job` | `job_id` | `jobs:read` | [Get a background job](/api-reference/jobs/get) |
 | `cancel_job` | `job_id` | `jobs:write` | [Cancel a background job](/api-reference/jobs/cancel) |
 
-Nothing calls the assistant back. `start_jobs` answers at once with one line per job started, the job group's id when there are two or more (a job of kind `batch`), and any item that could not start, and its text ends: poll with `get_job` about every 30 seconds. While a job is open, `get_job`'s text says to call again in about 30 seconds; once it is done it gives the one-line summary and, for a skill or workflow, `get_run(run_id=...)` for every row; when it failed it says why.
+Nothing calls the assistant back. `start_jobs` answers at once with one line per job started, the job group's id when there are two or more (a job of kind `batch`), and any item that could not start, and its text ends: poll with `get_job` about every 30 seconds. While a job is open, `get_job`'s text says to call again in about 30 seconds; once it is done it gives the one-line summary and, for an API or workflow, `get_run(run_id=...)` for every row; when it failed it says why.
 
 `start_jobs` is marked as reaching outside Valendata and changing things, like `run_workflow`. `cancel_job` is marked as changing things.
 
@@ -431,9 +431,9 @@ Every failed tool call answers the same shape, as structured content and as JSON
 | `code` | Meaning | What the assistant should do |
 | --- | --- | --- |
 | `invalid_arguments` | An argument is wrong: a bad type or value, an unknown input or column. `details` names each problem. Nothing started. | Fix the arguments and call again. |
-| `not_found` | No such skill, workflow, run, or schedule, or not one you can see. | Use `list_skills` or `list_workflows` to find the right one. |
+| `not_found` | No such API, workflow, run, or schedule, or not one you can see. | Use `list_skills` or `list_workflows` to find the right one. |
 | `missing_scope` | The connection lacks a scope. `details.scope` names it. | Tell the user to reconnect and tick that scope (or use a key that has it). |
-| `key_not_allowed` | The API key is limited to other skills or workflows. | Tell the user; the key's limits are in **Settings → API Keys**. |
+| `key_not_allowed` | The API key is limited to other APIs or workflows. | Tell the user; the key's limits are in **Settings → API Keys**. |
 | `forbidden` | Not allowed, and no scope fixes it (for example, only the owner can delete it). | Tell the user. Do not retry. |
 | `unauthenticated` | The call is not signed in. | Tell the user to reconnect Valendata. |
 | `insufficient_credits` | Not enough credits to start. Nothing ran and nothing was charged. `details` has `current_balance` and `required`. | Tell the user to top up. Do not retry until they have. |
@@ -459,7 +459,7 @@ A run that started and then failed is not a tool error: its answer has `status: 
 | `get_signup_email` | none | `account:read` | [Get the sign-up email default](/api-reference/account/get-signup-email) |
 | `set_signup_email` | `choice` (`valendata`, `own`, or `null` to ask each new site) — ask the user first | `logins:write` | [Set the sign-up email default](/api-reference/account/set-signup-email) |
 
-It lists your saved website logins, masked: the site, a hint of the username, the label, and whether it has an authenticator seed. Never a password or a code. Pass an item's `id` as `create_skill`'s `login_id` to record a skill behind that site's sign-in.
+It lists your saved website logins, masked: the site, a hint of the username, the label, and whether it has an authenticator seed. Never a password or a code. Pass an item's `id` as `create_skill`'s `login_id` to record an API behind that site's sign-in.
 
 ## Not available as tools
 

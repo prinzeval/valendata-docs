@@ -41,11 +41,11 @@
             "group": "Concepts",
             "icon": "lightbulb",
             "pages": [
-              "concepts/skills",
+              "concepts/apis",
               "concepts/site-apis",
               "concepts/workflows",
               "concepts/runs",
-              "concepts/keeping-skills-working",
+              "concepts/keeping-apis-working",
               "concepts/logins-and-browser-profiles",
               "concepts/connected-apps",
               "concepts/follow-ups",
@@ -60,9 +60,9 @@
             "group": "How-to guides",
             "icon": "book-open",
             "pages": [
-              "guides/create-a-skill",
-              "guides/run-a-skill",
-              "guides/improve-a-skill",
+              "guides/create-an-api",
+              "guides/run-an-api",
+              "guides/improve-an-api",
               "guides/build-a-workflow",
               "guides/schedule",
               "guides/start-from-a-webhook",
@@ -114,25 +114,25 @@
             ]
           },
           {
-            "group": "Skills",
+            "group": "APIs",
             "icon": "bolt",
             "pages": [
-              "api-reference/skills/list",
-              "api-reference/skills/list-categories",
-              "api-reference/skills/create",
-              "api-reference/skills/get-creation",
-              "api-reference/skills/list-creations",
-              "api-reference/skills/cancel-creation",
-              "api-reference/skills/get",
-              "api-reference/skills/clone",
-              "api-reference/skills/update",
-              "api-reference/skills/delete",
-              "api-reference/skills/delete-unused-archived",
-              "api-reference/skills/health",
-              "api-reference/skills/speed",
-              "api-reference/skills/try-speed",
-              "api-reference/skills/get-speed-trial",
-              "api-reference/skills/use-speed"
+              "api-reference/apis/list",
+              "api-reference/apis/list-categories",
+              "api-reference/apis/create",
+              "api-reference/apis/get-creation",
+              "api-reference/apis/list-creations",
+              "api-reference/apis/cancel-creation",
+              "api-reference/apis/get",
+              "api-reference/apis/clone",
+              "api-reference/apis/update",
+              "api-reference/apis/delete",
+              "api-reference/apis/delete-unused-archived",
+              "api-reference/apis/health",
+              "api-reference/apis/speed",
+              "api-reference/apis/try-speed",
+              "api-reference/apis/get-speed-trial",
+              "api-reference/apis/use-speed"
             ]
           },
           {
@@ -170,9 +170,9 @@
             "icon": "play",
             "pages": [
               "api-reference/runs/list",
-              "api-reference/runs/run-skill",
-              "api-reference/runs/start-skill-run",
-              "api-reference/runs/list-skill-runs",
+              "api-reference/runs/run-api",
+              "api-reference/runs/start-api-run",
+              "api-reference/runs/list-api-runs",
               "api-reference/runs/run-workflow",
               "api-reference/runs/start-workflow-run",
               "api-reference/runs/list-workflow-runs",
@@ -198,7 +198,7 @@
             ]
           },
           {
-            "group": "Skill versions",
+            "group": "API versions",
             "icon": "code-branch",
             "pages": [
               "api-reference/versions/list",
@@ -230,8 +230,8 @@
             "pages": [
               "api-reference/schedules/list",
               "api-reference/schedules/get",
-              "api-reference/schedules/list-skill-schedules",
-              "api-reference/schedules/create-skill-schedule",
+              "api-reference/schedules/list-api-schedules",
+              "api-reference/schedules/create-api-schedule",
               "api-reference/schedules/list-workflow-schedules",
               "api-reference/schedules/create-workflow-schedule",
               "api-reference/schedules/update",
@@ -380,6 +380,136 @@
   },
   "redirects": [
     {
+      "source": "/concepts/skills",
+      "destination": "/concepts/apis",
+      "permanent": true
+    },
+    {
+      "source": "/concepts/keeping-skills-working",
+      "destination": "/concepts/keeping-apis-working",
+      "permanent": true
+    },
+    {
+      "source": "/guides/create-a-skill",
+      "destination": "/guides/create-an-api",
+      "permanent": true
+    },
+    {
+      "source": "/guides/run-a-skill",
+      "destination": "/guides/run-an-api",
+      "permanent": true
+    },
+    {
+      "source": "/guides/improve-a-skill",
+      "destination": "/guides/improve-an-api",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/skills/list",
+      "destination": "/api-reference/apis/list",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/skills/list-categories",
+      "destination": "/api-reference/apis/list-categories",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/skills/create",
+      "destination": "/api-reference/apis/create",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/skills/get-creation",
+      "destination": "/api-reference/apis/get-creation",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/skills/list-creations",
+      "destination": "/api-reference/apis/list-creations",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/skills/cancel-creation",
+      "destination": "/api-reference/apis/cancel-creation",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/skills/get",
+      "destination": "/api-reference/apis/get",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/skills/clone",
+      "destination": "/api-reference/apis/clone",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/skills/update",
+      "destination": "/api-reference/apis/update",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/skills/delete",
+      "destination": "/api-reference/apis/delete",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/skills/delete-unused-archived",
+      "destination": "/api-reference/apis/delete-unused-archived",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/skills/health",
+      "destination": "/api-reference/apis/health",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/skills/speed",
+      "destination": "/api-reference/apis/speed",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/skills/try-speed",
+      "destination": "/api-reference/apis/try-speed",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/skills/get-speed-trial",
+      "destination": "/api-reference/apis/get-speed-trial",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/skills/use-speed",
+      "destination": "/api-reference/apis/use-speed",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/runs/run-skill",
+      "destination": "/api-reference/runs/run-api",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/runs/start-skill-run",
+      "destination": "/api-reference/runs/start-api-run",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/runs/list-skill-runs",
+      "destination": "/api-reference/runs/list-api-runs",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/schedules/create-skill-schedule",
+      "destination": "/api-reference/schedules/create-api-schedule",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/schedules/list-skill-schedules",
+      "destination": "/api-reference/schedules/list-api-schedules",
+      "permanent": true
+    },
+    {
       "source": "/index",
       "destination": "/introduction",
       "permanent": true
@@ -396,7 +526,7 @@
     },
     {
       "source": "/guides/web-to-api",
-      "destination": "/guides/run-a-skill",
+      "destination": "/guides/run-an-api",
       "permanent": true
     },
     {
@@ -406,7 +536,7 @@
     },
     {
       "source": "/guides/recording-a-skill",
-      "destination": "/guides/create-a-skill",
+      "destination": "/guides/create-an-api",
       "permanent": true
     },
     {
@@ -456,22 +586,22 @@
     },
     {
       "source": "/api-reference/skills/contract",
-      "destination": "/api-reference/skills/get",
+      "destination": "/api-reference/apis/get",
       "permanent": true
     },
     {
       "source": "/api-reference/skills/run",
-      "destination": "/api-reference/runs/run-skill",
+      "destination": "/api-reference/runs/run-api",
       "permanent": true
     },
     {
       "source": "/api-reference/skills/run-by-slug",
-      "destination": "/api-reference/runs/run-skill",
+      "destination": "/api-reference/runs/run-api",
       "permanent": true
     },
     {
       "source": "/api-reference/skills/run-by-id",
-      "destination": "/api-reference/runs/run-skill",
+      "destination": "/api-reference/runs/run-api",
       "permanent": true
     },
     {
@@ -481,7 +611,7 @@
     },
     {
       "source": "/api-reference/skill-creations/get",
-      "destination": "/api-reference/skills/get-creation",
+      "destination": "/api-reference/apis/get-creation",
       "permanent": true
     },
     {
@@ -496,7 +626,7 @@
     },
     {
       "source": "/api-reference/runs/start",
-      "destination": "/api-reference/runs/start-skill-run",
+      "destination": "/api-reference/runs/start-api-run",
       "permanent": true
     },
     {
@@ -541,7 +671,7 @@
     },
     {
       "source": "/api-reference/logins/set-skill-login",
-      "destination": "/api-reference/skills/update",
+      "destination": "/api-reference/apis/update",
       "permanent": true
     },
     {

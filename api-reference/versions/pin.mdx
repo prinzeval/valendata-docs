@@ -1,11 +1,11 @@
 ---
 title: "Pin a version"
-description: "Keep a skill on one version, or unpin it."
+description: "Keep an API on one version, or unpin it."
 openapi: "PUT /v1/skills/{slug}/pin"
 ---
 
 Body `{"version": 3}` pins version 3. `{"version": null}` unpins.
 
-What pinning does is in [Versions](/concepts/keeping-skills-working#versions). To run another version for one call only, pass `version` when you [run the skill](/api-reference/runs/run-skill) instead.
+What pinning does is in [Versions](/concepts/keeping-apis-working#versions). To run another version for one call only, pass `version` when you [run the API](/api-reference/runs/run-api) instead.
 
 Owner or workspace editor. Needs `skills:write`. MCP tool: `pin_skill_version`, with `skill` and `version`.

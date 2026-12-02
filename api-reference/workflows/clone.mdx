@@ -8,9 +8,9 @@ You run only your own workflows and your workspaces'. To run a public workflow, 
 
 The copy is a private draft, it is yours, and it keeps a link to the original. Cloning is free.
 
-The skills and sub-workflows it runs come along as copies of your own, so the author's later edits to the workflow never reach yours. Each copied skill takes the original's tested updates like any cloned skill: see [Updates from the original](/guides/use-the-marketplace#updates-from-the-original). A step that used the author's login loses it, and you connect your own.
+The APIs and sub-workflows it runs come along as copies of your own, so the author's later edits to the workflow never reach yours. Each copied API takes the original's tested updates like any cloned API: see [Updates from the original](/guides/use-the-marketplace#updates-from-the-original). A step that used the author's login loses it, and you connect your own.
 
-The answer is the copy as [Get a workflow](/api-reference/workflows/get) shows it, plus `cloned_from`, the slug of the original, and `copied`: the skills and sub-workflows copied with it, and the steps that need your own login (`needs_login`) or saved credential (`needs_credentials`). The copy has its own `slug`. Run it with that slug, for example with [Run a workflow and wait](/api-reference/runs/run-workflow).
+The answer is the copy as [Get a workflow](/api-reference/workflows/get) shows it, plus `cloned_from`, the slug of the original, and `copied`: the APIs and sub-workflows copied with it, and the steps that need your own login (`needs_login`) or saved credential (`needs_credentials`). The copy has its own `slug`. Run it with that slug, for example with [Run a workflow and wait](/api-reference/runs/run-workflow).
 
 ## Set it up in the same call
 

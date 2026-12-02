@@ -1,0 +1,11 @@
+---
+title: "List API categories"
+description: "Every API category, with how many of your APIs are in each."
+openapi: "GET /v1/skills/categories"
+---
+
+Answers with every [category](/concepts/apis#categories), in the fixed order with `other` last. Each has its `slug`, `label`, `description`, and `count`: how many of your APIs, as [List APIs](/api-reference/apis/list) lists them, are in it. Categories with no APIs are included with `count: 0`. Filter with `status` (`active` or `draft`).
+
+Pass a `slug` as `category` to [List APIs](/api-reference/apis/list) to list one category.
+
+Needs `skills:read`.

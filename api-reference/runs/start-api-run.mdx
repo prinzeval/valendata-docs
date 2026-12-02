@@ -1,22 +1,22 @@
 ---
-title: "Start a skill run"
-description: "Start a skill run in the background and get a run id at once."
+title: "Start an API run"
+description: "Start an API run in the background and get a run id at once."
 openapi: "POST /v1/skills/{slug}/runs"
 ---
 
 Inputs go under `inputs`. If your account is busy, the run waits in a queue (up to about an hour, then it fails uncharged).
 
-A public marketplace skill that is not yours returns `403` `clone_required` and does not start. [Clone it](/api-reference/skills/clone) first. See [Errors](/api-reference/errors#error-body).
+A public marketplace API that is not yours returns `403` `clone_required` and does not start. [Clone it](/api-reference/apis/clone) first. See [Errors](/api-reference/errors#error-body).
 
 The rows are not in this response. Read [Get a run](/api-reference/runs/get) until `status` is no longer `queued` or `running`, or set `webhook_url` to have the finished run sent to you. See [Webhooks](/api-reference/webhooks/overview). Send an `Idempotency-Key` to make retries safe.
 
-Send `max_age` to accept an earlier answer with the same inputs. If one is used, this returns `202` with `status: "success"` and `cached: true`, and the run is already finished when you read it. No webhook is sent for it. See [Cached answers](/api-reference/runs/run-skill#cached-answers).
+Send `max_age` to accept an earlier answer with the same inputs. If one is used, this returns `202` with `status: "success"` and `cached: true`, and the run is already finished when you read it. No webhook is sent for it. See [Cached answers](/api-reference/runs/run-api#cached-answers).
 
 ## Only what's new
 
 Compare this run's rows with an earlier run's:
 
-- `changes_since`: `last` (the previous successful run of this skill with the same inputs) or the id of a run of the same skill.
+- `changes_since`: `last` (the previous successful run of this API with the same inputs) or the id of a run of the same API.
 - `delivery`: `all` (default), `new` (only new rows), or `changes` (new and changed rows).
 - `watch`: the fields whose change counts, such as `["price:down"]`.
 

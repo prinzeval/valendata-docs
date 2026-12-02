@@ -1,29 +1,29 @@
 ---
 title: "Quickstart"
-description: "Create your first skill from one sentence, run it, and call it from code."
+description: "Create your first API from one sentence, run it, and call it from code."
 ---
 
-You will create a skill from one sentence, run it, and call it from your own code.
+You will create an API from one sentence, run it, and call it from your own code.
 
 <Steps>
   <Step title="Sign up">
     Create an account at [app.valendata.com](https://app.valendata.com). New accounts get **100 free credits every month**, no card needed.
   </Step>
-  <Step title="Create a skill from a sentence">
-    Open **My Skills**, click **Create Skill** and choose **Describe it**. Say what it should do and which website, for example:
+  <Step title="Create an API from a sentence">
+    Open **My APIs**, click **Create API** and choose **Describe it**. Say what it should do and which website, for example:
 
     - **What should it do?** Search for dentists in Austin and list their name, rating, and phone.
     - **Which website?** `https://www.google.com/maps`
 
-    Valendata does the task once in a cloud browser, learns the steps, and checks that they work. This takes a few minutes. When it is ready, the skill has a **slug** (for example `austin-dentists`), its **inputs** (`city`), and its **output fields** (`name`, `rating`, `phone`).
+    Valendata does the task once in a cloud browser, learns the steps, and checks that they work. This takes a few minutes. When it is ready, the API has a **slug** (for example `austin-dentists`), its **inputs** (`city`), and its **output fields** (`name`, `rating`, `phone`).
 
-    You can also call [`POST /v1/skills`](/api-reference/skills/create), or ask your own AI assistant. See [Create a skill](/guides/create-a-skill).
+    You can also call [`POST /v1/skills`](/api-reference/apis/create), or ask your own AI assistant. See [Create an API](/guides/create-an-api).
   </Step>
   <Step title="Run it in the app">
-    Open the skill, change the input (try `Dallas`), and click **Run**. The rows appear in a table. If a field is missing, say so in the chat box at the top of the skill page. See [Improve a skill](/guides/improve-a-skill).
+    Open the API, change the input (try `Dallas`), and click **Run**. The rows appear in a table. If a field is missing, say so in the chat box at the top of the API page. See [Improve an API](/guides/improve-an-api).
   </Step>
   <Step title="Call it from code">
-    Create an API key in **Settings → API Keys** (see [API keys](/account/api-keys)). Then run the skill and wait for the rows:
+    Create an API key in **Settings → API Keys** (see [API keys](/account/api-keys)). Then run the API and wait for the rows:
 
     <CodeGroup>
 
@@ -81,14 +81,14 @@ You will create a skill from one sentence, run it, and call it from your own cod
 ## Next steps
 
 <CardGroup cols={2}>
-  <Card title="Run a skill" icon="play" href="/guides/run-a-skill">
+  <Card title="Run an API" icon="play" href="/guides/run-an-api">
     Wait for rows, or start in the background and get a webhook.
   </Card>
-  <Card title="Schedule a skill or workflow" icon="clock" href="/guides/schedule">
+  <Card title="Schedule an API or workflow" icon="clock" href="/guides/schedule">
     Fresh rows every hour, day, or week.
   </Card>
   <Card title="Connect your AI assistant" icon="robot" href="/ai-assistants/connect">
-    Use your skills from Claude, ChatGPT, Cursor, Muse, or any MCP client.
+    Use your APIs from Claude, ChatGPT, Cursor, Muse, or any MCP client.
   </Card>
   <Card title="Credits" icon="coins" href="/concepts/credits">
     What each run costs.

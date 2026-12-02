@@ -1,12 +1,12 @@
 ---
 title: "Rename an endpoint"
-description: "Give one of your skills a different endpoint name on its site."
+description: "Give one of your APIs a different endpoint name on its site."
 api: "PATCH https://api.valendata.com/v1/apis/{domain}/endpoints/{skill_id}"
 ---
 
-Only the endpoint name changes. The skill, its slug, and its runs stay the same. Calls to the old name stop working, so update your code. How names are made: [Endpoint names](/concepts/site-apis#endpoint-names).
+Only the endpoint name changes. The API, its slug, and its runs stay the same. Calls to the old name stop working, so update your code. How names are made: [Endpoint names](/concepts/site-apis#endpoint-names).
 
-The skill's owner or an editor in its workspace. Needs `skills:write`.
+The API's owner or an editor in its workspace. Needs `skills:write`.
 
 <ParamField header="Authorization" type="string" required>
   `Bearer vd_sk_...`. See [Authentication](/api-reference/authentication).
@@ -17,7 +17,7 @@ The skill's owner or an editor in its workspace. Needs `skills:write`.
 </ParamField>
 
 <ParamField path="skill_id" type="string" required>
-  The skill's id, from `skill_id` in [Get a site API](/api-reference/site-apis/get).
+  The API's id, from `skill_id` in [Get a site API](/api-reference/site-apis/get).
 </ParamField>
 
 <ParamField body="name" type="string" required>
@@ -28,7 +28,7 @@ The skill's owner or an editor in its workspace. Needs `skills:write`.
 | --- | --- |
 | `422` | The name is not `snake_case`, or is shorter than 3 or longer than 41 characters. |
 | `409` | Another endpoint on this site, in the same workspace, already has that name. |
-| `404` | No such skill of yours on this site. |
+| `404` | No such API of yours on this site. |
 
 The answer is the endpoint with its new `name`, as [Get a site API](/api-reference/site-apis/get) shows it. The error body is described in [Errors](/api-reference/errors#error-body).
 

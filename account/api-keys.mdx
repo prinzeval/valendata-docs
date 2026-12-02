@@ -3,7 +3,7 @@ title: "API keys"
 description: "Create, limit, and revoke API keys in the app. Give each key only the scopes it needs and an expiry."
 ---
 
-An API key lets your code, or an AI assistant, call Valendata as you. Each key carries **scopes**: it can do only what its scopes allow, so a leaked key that can only read a skill cannot run one. This page covers managing keys in the app. How to send a key, and the full list of scopes, are in [Authentication and scopes](/api-reference/authentication).
+An API key lets your code, or an AI assistant, call Valendata as you. Each key carries **scopes**: it can do only what its scopes allow, so a leaked key that can only read an API cannot run one. This page covers managing keys in the app. How to send a key, and the full list of scopes, are in [Authentication and scopes](/api-reference/authentication).
 
 ## Create an API key
 
@@ -18,10 +18,10 @@ An API key lets your code, or an AI assistant, call Valendata as you. Each key c
     Name it after where it will be used, for example `Production Server`, `Zapier Integration`, or `CI Pipeline`. A clear name helps you find and revoke the right key later.
   </Step>
   <Step title="Pick the scopes and expiry">
-    Tick only what this integration needs (see [Scopes](/api-reference/authentication#scopes)). The defaults let a key make, run, and read skills and workflows, read your credits, and use the universal web API. Everything else is opt-in. The [default scopes](/api-reference/authentication#scopes) are listed there. Pick an expiry (7, 30, or 90 days, 1 year, or never). An expired key stops working, like a revoked one.
+    Tick only what this integration needs (see [Scopes](/api-reference/authentication#scopes)). The defaults let a key make, run, and read APIs and workflows, read your credits, and use the universal web API. Everything else is opt-in. The [default scopes](/api-reference/authentication#scopes) are listed there. Pick an expiry (7, 30, or 90 days, 1 year, or never). An expired key stops working, like a revoked one.
   </Step>
-  <Step title="Limit it to some skills or workflows (optional)">
-    Under **Limit to**, pick the skills and/or workflows this key may use. Leave a list empty to allow all. See [Limit a key to some skills or workflows](#limit-a-key-to-some-skills-or-workflows).
+  <Step title="Limit it to some APIs or workflows (optional)">
+    Under **Limit to**, pick the APIs and/or workflows this key may use. Leave a list empty to allow all. See [Limit a key to some APIs or workflows](#limit-a-key-to-some-skills-or-workflows).
   </Step>
   <Step title="Copy the key now">
     Valendata shows the full key **once**. Copy it now.
@@ -37,11 +37,11 @@ An API key lets your code, or an AI assistant, call Valendata as you. Each key c
 
 Keys created before scopes existed show a **Full access** badge. They keep every scope, so nothing that used them breaks. Replace them with scoped keys when you can.
 
-## Limit a key to some skills or workflows
+## Limit a key to some APIs or workflows
 
-A key can also be limited to a list of skills (`allowed_skill_ids`) and a list of workflows (`allowed_workflow_ids`). The two limits are separate: a key limited to some skills can still run every workflow unless you also pick workflows, and the other way round. An empty list means no limit.
+A key can also be limited to a list of APIs (`allowed_skill_ids`) and a list of workflows (`allowed_workflow_ids`). The two limits are separate: a key limited to some APIs can still run every workflow unless you also pick workflows, and the other way round. An empty list means no limit.
 
-The keys list shows a **N skills only** or **N workflows only** badge on a limited key. Using it on anything else returns `403`:
+The keys list shows a **N APIs only** or **N workflows only** badge on a limited key. Using it on anything else returns `403`:
 
 ```json
 {
@@ -49,11 +49,11 @@ The keys list shows a **N skills only** or **N workflows only** badge on a limit
 }
 ```
 
-The limits apply to every API route for that skill or workflow, including its runs and schedules, and to the [MCP tools](/ai-assistants/mcp-tools): a limited key only sees the `skill_<slug>` and `workflow_<slug>` tools it may use.
+The limits apply to every API route for that API or workflow, including its runs and schedules, and to the [MCP tools](/ai-assistants/mcp-tools): a limited key only sees the `skill_<slug>` and `workflow_<slug>` tools it may use.
 
 ## Create a key from code
 
-A signed-in session can create a key with `POST /api/keys`. Leave out `scopes` to get the default set. `allowed_skill_ids` limits the key to those skills only, and `allowed_workflow_ids` to those workflows only (up to 200 each). An id you cannot use returns `422`. The `201` response holds the key in `raw_key`. It is returned only this once.
+A signed-in session can create a key with `POST /api/keys`. Leave out `scopes` to get the default set. `allowed_skill_ids` limits the key to those APIs only, and `allowed_workflow_ids` to those workflows only (up to 200 each). An id you cannot use returns `422`. The `201` response holds the key in `raw_key`. It is returned only this once.
 
 ```bash
 curl -X POST https://api.valendata.com/api/keys \

@@ -1,9 +1,9 @@
 ---
 title: "Logins and browser profiles"
-description: "Two ways a skill gets past a sign-in page: a browser profile that is already signed in, or a saved login the run uses to sign in itself."
+description: "Two ways an API gets past a sign-in page: a browser profile that is already signed in, or a saved login the run uses to sign in itself."
 ---
 
-Much useful data sits behind a sign-in: your orders, a dashboard, a members-only list. A skill can reach it in two ways, and they work together.
+Much useful data sits behind a sign-in: your orders, a dashboard, a members-only list. An API can reach it in two ways, and they work together.
 
 | | Browser profile | Saved login |
 | --- | --- | --- |
@@ -12,13 +12,13 @@ Much useful data sits behind a sign-in: your orders, a dashboard, a members-only
 | Good for | Sites with SSO, hardware keys, or checks a run cannot pass. | Sites where sessions expire often. |
 | Shared? | Belongs to a workspace. | Personal. Never shared with your workspace. |
 
-A run first checks the start page. If the browser profile is already signed in, it just reads the page. If the site asks for a sign-in and the skill has a saved login, the run signs in once and carries on. If it still cannot get in, it stops and tells you why. It never retries in a loop.
+A run first checks the start page. If the browser profile is already signed in, it just reads the page. If the site asks for a sign-in and the API has a saved login, the run signs in once and carries on. If it still cannot get in, it stops and tells you why. It never retries in a loop.
 
 To set either one up, see [Use a saved login](/guides/use-a-saved-login).
 
 ## Browser profiles
 
-A **browser profile** stores a browser's signed-in state. Every workspace has a **Default** profile, used by cloud runs unless a skill picks another one. You can also pick a profile per workflow step, so different steps run as different accounts.
+A **browser profile** stores a browser's signed-in state. Every workspace has a **Default** profile, used by cloud runs unless an API picks another one. You can also pick a profile per workflow step, so different steps run as different accounts.
 
 Each profile has an **exit IP**: the country the site sees. Keep it the same as where you first signed in. A mismatch can make the site end the session. If you imported your sign-in from your own Chrome, leave it on **No proxy**.
 
@@ -35,30 +35,30 @@ A **saved login** is encrypted and shown only masked (`to***h`). Your password, 
 
 While it signs in, the browser is fenced to the login site, so a page cannot send it somewhere else with your details.
 
-Only **your own** runs sign in. A teammate running a shared skill, an API key without the `logins:use` scope, or anyone running a public copy of the skill gets `needs_user.kind = "no_login"` instead. A copied skill never carries your login.
+Only **your own** runs sign in. A teammate running a shared API, an API key without the `logins:use` scope, or anyone running a public copy of the API gets `needs_user.kind = "no_login"` instead. A copied API never carries your login.
 
-A login is a setting on a skill, not a tool. No AI assistant can ask Valendata to "log in somewhere", and nothing can read a saved password back.
+A login is a setting on an API, not a tool. No AI assistant can ask Valendata to "log in somewhere", and nothing can read a saved password back.
 
-### Does a skill need a login?
+### Does an API need a login?
 
-Every skill says so in `login_need`, with the site in `login_site`:
+Every API says so in `login_need`, with the site in `login_site`:
 
 | `login_need` | Meaning |
 | --- | --- |
-| `required` | The site asked for a sign-in: its recording signed in, a run met a login wall, or its first page showed one to a signed-out visitor. Bring your own login for `login_site`: sign in to it in your Chrome, or save it here and pick it on the skill. |
+| `required` | The site asked for a sign-in: its recording signed in, a run met a login wall, or its first page showed one to a signed-out visitor. Bring your own login for `login_site`: sign in to it in your Chrome, or save it here and pick it on the API. |
 | `optional` | It can sign in when the site asks, but a run also worked without a login. |
 | `none` | A run worked with no login and nothing ever asked for one. |
 | `unknown` | Not known yet. It is never a promise that no login is needed. |
 
-A required skill run with no usable login stops before it starts, so it costs nothing.
+A required API run with no usable login stops before it starts, so it costs nothing.
 
 ### Your own account
 
-A skill that can sign in (`login_need` is `required` or `optional`) always runs on your own account, with your own access. Its `login_notice` says so, for example:
+An API that can sign in (`login_need` is `required` or `optional`) always runs on your own account, with your own access. Its `login_notice` says so, for example:
 
 > Runs on your own linkedin.com account, with your own access. linkedin.com may limit or restrict accounts that are automated. Valendata never supplies or shares accounts.
 
-Show it as it is wherever you show the skill. A skill that never signs in has `login_notice: null`.
+Show it as it is wherever you show the API. An API that never signs in has `login_notice: null`.
 
 No run uses a saved login until you confirm once that it is your own account:
 
@@ -77,7 +77,7 @@ How you use your accounts is your responsibility under the [Terms](https://valen
 
 You can save more than one login for the same site, for example a work and a personal account. A run picks one this way:
 
-1. The login chosen on the skill always wins.
+1. The login chosen on the API always wins.
 2. With only one saved login for the site, it is used without asking.
 3. With several, the site's **default** is used. Mark it with the star on the login in the **Vault**, or send `"is_default": true` with [Create a login](/api-reference/logins/create) or [Update a login](/api-reference/logins/update). A site has one default; making a new one clears the old.
 4. Otherwise the run stops with `needs_user.kind = "choose_login"` and lists the site's logins, masked:
@@ -96,7 +96,7 @@ You can save more than one login for the same site, for example a work and a per
 }
 ```
 
-Pick one in the app and it is saved on the skill, so that skill never asks again. Tick **Make it the default for** the site and no skill asks again. Over the API or MCP, pass the option's `login_id`: on the skill with [Update a skill](/api-reference/skills/update) (MCP: `update_skill`), or when you create one with [Create a skill](/api-reference/skills/create) (MCP: `create_skill`).
+Pick one in the app and it is saved on the API, so that API never asks again. Tick **Make it the default for** the site and no API asks again. Over the API or MCP, pass the option's `login_id`: on the API with [Update an API](/api-reference/apis/update) (MCP: `update_skill`), or when you create one with [Create an API](/api-reference/apis/create) (MCP: `create_skill`).
 
 Each saved login has its own browser profile (`profile_id`, read-only), so two accounts on the same site never share cookies.
 
@@ -129,11 +129,11 @@ The run fails with `triage_kind: "login_failed"` (or `"logged_out"` when there i
 | `needs_user.kind` | What to do |
 | --- | --- |
 | `choose_signup_email` | The site needs an account and none is saved: say which email to register it with (see below). |
-| `no_login` | Save the site's login and pick it on the skill, or this caller may not use it. |
+| `no_login` | Save the site's login and pick it on the API, or this caller may not use it. |
 | `bad_password` | Fix the username or password in the **Vault**. |
-| `otp_email` | Use your Valendata email on the site account, or sign in once on the skill's browser profile. |
+| `otp_email` | Use your Valendata email on the site account, or sign in once on the API's browser profile. |
 | `otp_sms` | Run it again and enter the code when asked, or add the authenticator seed. |
-| `captcha` | Sign in once on the skill's browser profile, then run it again. |
+| `captcha` | Sign in once on the API's browser profile, then run it again. |
 | `login_not_acknowledged` | Confirm the login is your own account (see [Your own account](#your-own-account)). |
 | `choose_login` | Several saved logins fit the site and none is chosen: pick one (see [Several logins for one site](#several-logins-for-one-site)). |
 
@@ -141,7 +141,7 @@ You also get an inbox note with a link to the **Vault**. Valendata never asks fo
 
 ### When a site needs an account that does not exist yet
 
-A skill, a workflow step, a chat agent or a run that meets a sign-in on a site with no saved login never guesses. It asks you once, per site: **"Which email should I use for this site — your own Gmail (connected app) or the email Valendata provides?"** The question is a card in the app (the skill page, the creation progress, the chat, the workflow panel), and over the API it is the run's or creation's `needs_user`:
+An API, a workflow step, a chat agent or a run that meets a sign-in on a site with no saved login never guesses. It asks you once, per site: **"Which email should I use for this site — your own Gmail (connected app) or the email Valendata provides?"** The question is a card in the app (the API page, the creation progress, the chat, the workflow panel), and over the API it is the run's or creation's `needs_user`:
 
 ```json
 {

@@ -4,7 +4,7 @@ description: "A workflow and its contract: inputs, output shape, track record, p
 openapi: "GET /v1/workflows/{slug}"
 ---
 
-`input_schema` lists the inputs (from the API trigger), `output` says what `outputs` will hold, and `reliability` summarizes the last 20 finished runs. `price` says what a run usually costs: the typical cost of its last 20 completed runs, or its base fee before any. It has the same fields as a [skill's price](/api-reference/skills/get#price). `mcp_tool` is the tool name assistants see. Add `include_graph=true` for its `steps` and `connections`. The slug is on the workflow's **API** tab.
+`input_schema` lists the inputs (from the API trigger), `output` says what `outputs` will hold, and `reliability` summarizes the last 20 finished runs. `price` says what a run usually costs: the typical cost of its last 20 completed runs, or its base fee before any. It has the same fields as a [API's price](/api-reference/apis/get#price). `mcp_tool` is the tool name assistants see. Add `include_graph=true` for its `steps` and `connections`. The slug is on the workflow's **API** tab.
 
 Your own workflows and your workspaces' have `yours: true`.
 

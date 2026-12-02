@@ -4,7 +4,7 @@ description: "Run a workflow on a schedule."
 openapi: "POST /v1/workflows/{slug}/schedules"
 ---
 
-Takes `cron` or `every`, `timezone`, `inputs`, and `enabled`, as in [Schedule a skill](/api-reference/schedules/create-skill-schedule), without `max_results`. `inputs` are checked against the workflow's inputs.
+Takes `cron` or `every`, `timezone`, `inputs`, and `enabled`, as in [Schedule an API](/api-reference/schedules/create-api-schedule), without `max_results`. `inputs` are checked against the workflow's inputs.
 
 A workflow has one schedule; a second gets `409` with its id.
 

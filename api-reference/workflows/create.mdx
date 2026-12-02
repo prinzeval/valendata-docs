@@ -12,7 +12,7 @@ You can create a workflow in two ways. Send one of them, not both.
 - `task`: what the workflow should do, in plain words. For example: `"every Monday, list the top 10 Hacker News stories and save them to a CSV"`.
 - `workspace_id`: a workspace you belong to. Default: your personal workspace.
 
-The workflow is made at once and answered with a `201`. Valendata's workflow builder then builds it from your skills. It makes a skill only when you have none for the job. This takes a few minutes. When the build is done, the workflow is tested once, and its schedule is saved.
+The workflow is made at once and answered with a `201`. Valendata's workflow builder then builds it from your APIs. It makes an API only when you have none for the job. This takes a few minutes. When the build is done, the workflow is tested once, and its schedule is saved.
 
 Read the workflow with [Get a workflow](/api-reference/workflows/get) until `build.state` is `tested`, `needs_you`, or `failed`:
 
@@ -25,7 +25,7 @@ The build is charged like any use of the builder, and the test run like any run.
 ## From a graph
 
 - `inputs`: what a run takes, `[{name, type, required, default, description, example}]`.
-- `steps`: in the same JSON the app saves, `[{id, name, type, config, on_error, retries}]`. A skill step names the skill in `config.skill`; a workflow step in `config.target_workflow_id`. Steps read inputs as `{{inputs.<name>}}`.
+- `steps`: in the same JSON the app saves, `[{id, name, type, config, on_error, retries}]`. An API step names the API in `config.skill`; a workflow step in `config.target_workflow_id`. Steps read inputs as `{{inputs.<name>}}`.
 - `connections`: `[{from_step, to_step}]`. Leave empty to run the steps in order.
 - `workspace_id`: a workspace you belong to. Default: your personal workspace.
 
@@ -35,6 +35,6 @@ The easiest way to build steps is the Brain on the canvas. See [Build a workflow
 
 ## Either way
 
-A workflow whose skill step uses a skill that is not finished yet cannot run. [Get a workflow](/api-reference/workflows/get) lists why in `cannot_run`, and a run is refused with the reason. Nothing is charged.
+A workflow whose API step uses an API that is not finished yet cannot run. [Get a workflow](/api-reference/workflows/get) lists why in `cannot_run`, and a run is refused with the reason. Nothing is charged.
 
 A key limited to some workflows cannot create one. Needs `workflows:write`. MCP tool: `create_workflow` (send `task` for plain words).

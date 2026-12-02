@@ -1,19 +1,19 @@
 ---
 title: "When a site does not work"
-description: "Check how skills are doing on a website, and ask us to make one work when they don't."
+description: "Check how APIs are doing on a website, and ask us to make one work when they don't."
 ---
 
-Some websites are easy for skills, and some fight back. Before you build a skill for a site, you can check how skills are doing there. When a site does not work for you, you can ask us to fix it, and we email you when it is.
+Some websites are easy for APIs, and some fight back. Before you build an API for a site, you can check how APIs are doing there. When a site does not work for you, you can ask us to fix it, and we email you when it is.
 
-Why a single run failed, and what Valendata repairs on its own, is on [Keeping skills working](/concepts/keeping-skills-working#why-runs-fail). This page is about the site as a whole.
+Why a single run failed, and what Valendata repairs on its own, is on [Keeping APIs working](/concepts/keeping-apis-working#why-runs-fail). This page is about the site as a whole.
 
 ## Proven sites
 
-A site is **proven** when at least one skill on it keeps working: over the last 30 days it worked at least 3 times, and at least half of its runs worked. Other skills on the same site don't count against it. A skill built wrong says nothing about the site.
+A site is **proven** when at least one API on it keeps working: over the last 30 days it worked at least 3 times, and at least half of its runs worked. Other APIs on the same site don't count against it. An API built wrong says nothing about the site.
 
-Runs that failed on our side (a proxy outage, a bug) or because the run was cancelled or given bad inputs don't count either. A site drops off the list only when its skills really stop working, and comes back when they work again.
+Runs that failed on our side (a proxy outage, a bug) or because the run was cancelled or given bad inputs don't count either. A site drops off the list only when its APIs really stop working, and comes back when they work again.
 
-The list of proven sites is public at [valendata.com/sites](https://www.valendata.com/sites). Each one shows its working skills, their success rate, and their runs in the last 30 days. From code, call [List proven sites](/api-reference/sites/list-proven). No key is needed for either.
+The list of proven sites is public at [valendata.com/sites](https://www.valendata.com/sites). Each one shows its working APIs, their success rate, and their runs in the last 30 days. From code, call [List proven sites](/api-reference/sites/list-proven). No key is needed for either.
 
 ## Check one site
 
@@ -21,18 +21,18 @@ Search the site at [valendata.com/sites](https://www.valendata.com/sites), or ca
 
 | Status | What it means |
 | --- | --- |
-| `proven` | Skills keep working here. |
-| `failing` | Skills on this site struggle right now. We are on it. |
-| `unproven` | Not enough runs yet to say. Create a skill for it, and once it keeps working for people it joins the list. See [Create a skill](/guides/create-a-skill). |
+| `proven` | APIs keep working here. |
+| `failing` | APIs on this site struggle right now. We are on it. |
+| `unproven` | Not enough runs yet to say. Create an API for it, and once it keeps working for people it joins the list. See [Create an API](/guides/create-an-api). |
 
-A site is shown only when a skill on it is public in the marketplace or made by the Valendata team, or when at least 3 people use it. A site one person scrapes privately is never shown: it reads `unproven`, with the counts `null`.
+A site is shown only when an API on it is public in the marketplace or made by the Valendata team, or when at least 3 people use it. A site one person scrapes privately is never shown: it reads `unproven`, with the counts `null`.
 
 ## Ask us to make a site work
 
-When a run or a new skill fails on a site, choose **Make this site work** in the app. From code, call [Create a site request](/api-reference/sites/create-request).
+When a run or a new API fails on a site, choose **Make this site work** in the app. From code, call [Create a site request](/api-reference/sites/create-request).
 
 - **One vote per person per site.** Asking again for the same site does not add a second vote. If someone already asked, your vote joins theirs, and `votes` shows how many people want it.
-- **You don't have to describe the error.** Pass the skill, run, or creation that failed, and we attach its failure details ourselves. Only your own are read.
+- **You don't have to describe the error.** Pass the API, run, or creation that failed, and we attach its failure details ourselves. Only your own are read.
 - **You get an email when it is fixed.** Everyone who asked for that site is told.
 
 See your requests and whether each is fixed with [List your site requests](/api-reference/sites/list-requests). Changed your mind? [Remove your vote](/api-reference/sites/delete-vote).

@@ -21,13 +21,13 @@ The examples in these docs read the key from the `VALENDATA_API_KEY` environment
 export VALENDATA_API_KEY="vd_sk_YOUR_API_KEY"
 ```
 
-Reading a public skill (`GET /v1/skills/{slug}` and its health), [searching the marketplace](/api-reference/marketplace/search), and checking a site ([List proven sites](/api-reference/sites/list-proven), [Get a site](/api-reference/sites/get)) need no key.
+Reading a public API (`GET /v1/skills/{slug}` and its health), [searching the marketplace](/api-reference/marketplace/search), and checking a site ([List proven sites](/api-reference/sites/list-proven), [Get a site](/api-reference/sites/get)) need no key.
 
 ## Test keys
 
 Create a key with **Test key** switched on (or `"mode": "test"` on `POST /api/keys`) to get a test key. Test keys start with `vd_test_`; live keys keep `vd_sk_`. Your key list shows each key's mode.
 
-Every workflow run made with a test key, over the API or MCP, is a test run: skill steps don't run and each answers with its latest stored result or the skill's saved sample, while every other step (code, transform, condition, API response, JWT) runs normally, so the reply has its real shape. Nothing is sent or written outside, and the run is free. Build your app on a test key, then swap in a live key at launch. Webhook-triggered runs are never test runs.
+Every workflow run made with a test key, over the API or MCP, is a test run: API steps don't run and each answers with its latest stored result or the API's saved sample, while every other step (code, transform, condition, API response, JWT) runs normally, so the reply has its real shape. Nothing is sent or written outside, and the run is free. Build your app on a test key, then swap in a live key at launch. Webhook-triggered runs are never test runs.
 
 ## Scopes
 
@@ -35,10 +35,10 @@ A key can only do what its scopes allow. An AI assistant connected with OAuth ge
 
 | Scope | What it allows | Spends credits? | AI assistants (OAuth) |
 | --- | --- | --- | --- |
-| `skills:read` | List skills, read a skill, its health, versions, and schedule. Adds your own skills to a marketplace search. | No | On the consent screen |
-| `skills:invoke` | Run a skill, and stop your skill runs. For an AI assistant (OAuth) it also allows creating and improving skills (`create_skill`, `get_skill_creation`, `list_skill_creations`, `improve_skill`, `get_skill_improvement`). | Yes | On the consent screen |
-| `skills:write` | Create, update, delete, and improve skills. Restore and pin versions. Schedule skills. | Yes | Opt-in: "Create, edit and delete your skills" under **Optional extra access**. Editing, deleting, and scheduling skills need it. |
-| `runs:read` | Read and list skill runs. | No | Comes with `skills:read` |
+| `skills:read` | List APIs, read an API, its health, versions, and schedule. Adds your own APIs to a marketplace search. | No | On the consent screen |
+| `skills:invoke` | Run an API, and stop your API runs. For an AI assistant (OAuth) it also allows creating and improving APIs (`create_skill`, `get_skill_creation`, `list_skill_creations`, `improve_skill`, `get_skill_improvement`). | Yes | On the consent screen |
+| `skills:write` | Create, update, delete, and improve APIs. Restore and pin versions. Schedule APIs. | Yes | Opt-in: "Create, edit and delete your APIs" under **Optional extra access**. Editing, deleting, and scheduling APIs need it. |
+| `runs:read` | Read and list API runs. | No | Comes with `skills:read` |
 | `workflows:read` | List workflows, read a workflow, its runs, and its schedule. Adds your own workflows to a marketplace search. | No | On the consent screen |
 | `workflows:invoke` | Run a workflow, stop your workflow runs, and switch a workflow schedule on. | Yes | On the consent screen |
 | `workflows:write` | Create, update, and delete workflows and their schedules. | No | Opt-in: "Create, edit and delete your workflows and schedules" under **Optional extra access** |
@@ -52,20 +52,20 @@ A key can only do what its scopes allow. An AI assistant connected with OAuth ge
 | `jobs:write` | Start and stop background jobs. Starting one also needs `skills:invoke` or `workflows:invoke` for what it runs. | Yes, through the runs it starts | Opt-in: "Start and stop background jobs" under **Optional extra access** |
 | `notes:read` | List, search, and read your [notes](/concepts/notes). | No | Opt-in: "Read your notes" under **Optional extra access** |
 | `notes:write` | Create, change, and delete your notes. | No | Opt-in: "Write your notes" under **Optional extra access** |
-| `logins:write` | Save, change, and delete logins, and pick the login a skill signs in with. | No | API keys only |
-| `logins:use` | Run skills that [sign in with your saved login](/guides/use-a-saved-login), and send a run a sign-in code. Without it a run never signs in. | No | Comes with `skills:invoke` |
+| `logins:write` | Save, change, and delete logins, and pick the login an API signs in with. | No | API keys only |
+| `logins:use` | Run APIs that [sign in with your saved login](/guides/use-a-saved-login), and send a run a sign-in code. Without it a run never signs in. | No | Comes with `skills:invoke` |
 | `webhooks:read` | Read your webhook signing secret. | No | API keys only |
 | `webhooks:write` | Rotate your webhook signing secret. | No | API keys only |
 | `knowledge:read` | Read your knowledge base (MCP only). | No | On the consent screen |
 | `knowledge:write` | Save facts to your knowledge base (MCP only). | No | On the consent screen |
 
-The `/v1` routes that change, delete, or schedule a skill take API keys; an AI assistant reaches them through the MCP tools, with `skills:write`. An assistant only sees the MCP tools its scopes allow; see [Which tools the assistant sees](/ai-assistants/mcp-tools#which-tools-the-assistant-sees).
+The `/v1` routes that change, delete, or schedule an API take API keys; an AI assistant reaches them through the MCP tools, with `skills:write`. An assistant only sees the MCP tools its scopes allow; see [Which tools the assistant sees](/ai-assistants/mcp-tools#which-tools-the-assistant-sees).
 
-A new key gets these nine scopes unless you pick others: `skills:read`, `skills:invoke`, `skills:write`, `workflows:read`, `workflows:invoke`, `workflows:write`, `runs:read`, `account:read`, and `web:read`. They make, run, and read skills and workflows, read your credits, and use the universal web API. Connected apps, knowledge, logins, follow-ups, notes, webhooks, and jobs stay opt-in. A key made before scopes existed has every scope. A key can also be limited to some skills or workflows. See [API keys](/account/api-keys#limit-a-key-to-some-skills-or-workflows).
+A new key gets these nine scopes unless you pick others: `skills:read`, `skills:invoke`, `skills:write`, `workflows:read`, `workflows:invoke`, `workflows:write`, `runs:read`, `account:read`, and `web:read`. They make, run, and read APIs and workflows, read your credits, and use the universal web API. Connected apps, knowledge, logins, follow-ups, notes, webhooks, and jobs stay opt-in. A key made before scopes existed has every scope. A key can also be limited to some APIs or workflows. See [API keys](/account/api-keys#limit-a-key-to-some-skills-or-workflows).
 
 ## When it fails
 
-A missing, bad, revoked, or expired key gets `401`. A key without the scope it needs, or limited to other skills or workflows, gets `403`, and `detail` names what is missing. Both are explained, with examples, in [Errors and limits](/api-reference/errors#status-codes).
+A missing, bad, revoked, or expired key gets `401`. A key without the scope it needs, or limited to other APIs or workflows, gets `403`, and `detail` names what is missing. Both are explained, with examples, in [Errors and limits](/api-reference/errors#status-codes).
 
 Every request made with a key counts against that key's rate limit, and the response says how much is left. See [Rate limits](/api-reference/errors#rate-limits).
 

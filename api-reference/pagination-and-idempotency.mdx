@@ -22,13 +22,13 @@ Lists are newest first.
 
 | Route | `limit` default | Also filters by |
 | --- | --- | --- |
-| [`GET /v1/skills`](/api-reference/skills/list) | 50 | `q`, `status` |
-| [`GET /v1/skills/{slug}/runs`](/api-reference/runs/list-skill-runs) | 50 | `status`, `since` |
+| [`GET /v1/skills`](/api-reference/apis/list) | 50 | `q`, `status` |
+| [`GET /v1/skills/{slug}/runs`](/api-reference/runs/list-api-runs) | 50 | `status`, `since` |
 | [`GET /v1/workflows`](/api-reference/workflows/list) | 25 | `q` |
 | [`GET /v1/workflows/{slug}/runs`](/api-reference/runs/list-workflow-runs) | 25 | `status`, `source`, `since`, `until` |
 | [`GET /v1/skills/{slug}/improvements`](/api-reference/improvements/list) | 5 | |
-| [`GET /v1/skill-creations`](/api-reference/skills/list-creations) | 20 | `status` (a comma list, or `active`) |
-| [`GET /v1/schedules`](/api-reference/schedules/list), [`GET /v1/logins`](/api-reference/logins/list), [`GET /v1/skills/{slug}/versions`](/api-reference/versions/list), and a skill's or workflow's schedules | 100 | `kind` (schedules) |
+| [`GET /v1/skill-creations`](/api-reference/apis/list-creations) | 20 | `status` (a comma list, or `active`) |
+| [`GET /v1/schedules`](/api-reference/schedules/list), [`GET /v1/logins`](/api-reference/logins/list), [`GET /v1/skills/{slug}/versions`](/api-reference/versions/list), and an API's or workflow's schedules | 100 | `kind` (schedules) |
 
 ```bash
 # First page → {"skills": [...], "next_cursor": "eyJ0IjoiMjAyNi0x...", "has_more": true}
@@ -44,7 +44,7 @@ A cursor is opaque: pass it back exactly as you got it. One this API did not han
 
 ## Idempotency
 
-Every `POST`, `PUT`, and `PATCH` under `/v1` accepts an `Idempotency-Key` header: creating a skill or workflow, starting a run, improving, scheduling, saving a login, rotating the webhook secret, and the rest. Use any unique string of 1–255 characters, such as your order id.
+Every `POST`, `PUT`, and `PATCH` under `/v1` accepts an `Idempotency-Key` header: creating an API or workflow, starting a run, improving, scheduling, saving a login, rotating the webhook secret, and the rest. Use any unique string of 1–255 characters, such as your order id.
 
 | You send | You get |
 | --- | --- |
@@ -53,7 +53,7 @@ Every `POST`, `PUT`, and `PATCH` under `/v1` accepts an `Idempotency-Key` header
 | The same key while the first request is still running | `409` with `code: idempotency_key_in_use` and `Retry-After`. Retry to get its result. |
 
 - Only a successful (`2xx`) response is kept. A request that was refused or failed started nothing, so retrying it with the same key really retries.
-- Keys are kept for **24 hours**. After that, the same key starts fresh, except that a run, a skill creation, or an improvement still returns the one it already started, with `idempotent_replay: true` in the body.
+- Keys are kept for **24 hours**. After that, the same key starts fresh, except that a run, an API creation, or an improvement still returns the one it already started, with `idempotent_replay: true` in the body.
 - Keys belong to the API key that sent them. Another key never sees your responses.
 
 ```bash
@@ -68,7 +68,7 @@ AI assistants pass the same thing as the `idempotency_key` tool argument.
 
 ## Test runs and duplicate protection for workflows
 
-**Test mode.** Add `"mode": "test"` to the body of `POST /v1/workflows/{slug}/run` or `/runs` to make a single test run with a live key (a test key makes every run a test run). Skill steps answer with their latest stored result or the skill's saved sample (no browser, no skill run); every other step runs normally. Connected-app and file writes are previewed only, exports are skipped, and HTTP POST/PUT/PATCH/DELETE steps are not sent. A test run is free. The answer carries `"test": true` and the header `Valendata-Mode: test`. Test runs never repair skills and never change skill or workflow stats or samples.
+**Test mode.** Add `"mode": "test"` to the body of `POST /v1/workflows/{slug}/run` or `/runs` to make a single test run with a live key (a test key makes every run a test run). API steps answer with their latest stored result or the API's saved sample (no browser, no API run); every other step runs normally. Connected-app and file writes are previewed only, exports are skipped, and HTTP POST/PUT/PATCH/DELETE steps are not sent. A test run is free. The answer carries `"test": true` and the header `Valendata-Mode: test`. Test runs never repair APIs and never change API or workflow stats or samples.
 
 **Duplicate protection.** Calling `/run` or `/runs` again with the same inputs for the same workflow within 120 seconds of starting a live run returns that run instead of a new one, marked `"idempotent_replay": true`. If it is still running, `/run` waits on it as usual; if it finished, you get its result. A failed or cancelled run is not returned, so a retry after a failure starts fresh. Different inputs, or a call after the window, start a new run. Test runs are never matched to live runs. A call with an `Idempotency-Key` follows that key instead. `GET /v1/workflows/{slug}` shows the window in `run_modes.duplicate_window_seconds`.
 

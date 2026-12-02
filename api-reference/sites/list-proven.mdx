@@ -1,10 +1,10 @@
 ---
 title: "List proven sites"
-description: "The websites where skills keep working for real people, most used first. No key needed."
+description: "The websites where APIs keep working for real people, most used first. No key needed."
 api: "GET https://api.valendata.com/v1/sites/proven"
 ---
 
-A site is **proven** when at least one skill on it keeps working: in the last 30 days it worked at least 3 times, and at least half of its runs worked. See [Proven sites](/guides/when-a-site-does-not-work#proven-sites).
+A site is **proven** when at least one API on it keeps working: in the last 30 days it worked at least 3 times, and at least half of its runs worked. See [Proven sites](/guides/when-a-site-does-not-work#proven-sites).
 
 The list is recounted every hour. No key needed.
 
@@ -29,8 +29,8 @@ The list is recounted every hour. No key needed.
 
   <Expandable title="site">
     <ResponseField name="domain" type="string">The site, such as `airbnb.com`.</ResponseField>
-    <ResponseField name="skills" type="integer">Skills that ran on it in the last 30 days.</ResponseField>
-    <ResponseField name="users" type="integer">People who ran those skills.</ResponseField>
+    <ResponseField name="APIs" type="integer">APIs that ran on it in the last 30 days.</ResponseField>
+    <ResponseField name="users" type="integer">People who ran those APIs.</ResponseField>
     <ResponseField name="runs_30d" type="integer">Runs in the last 30 days.</ResponseField>
     <ResponseField name="success_rate" type="number">Share of those runs that worked, from 0 to 1. Runs you cancelled are not counted.</ResponseField>
     <ResponseField name="last_success_at" type="string | null">When a run on it last worked.</ResponseField>

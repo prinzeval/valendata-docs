@@ -9,13 +9,13 @@ New accounts get **100 free credits every month**, no card needed. After that, c
 
 ## How a run is charged
 
-When you run a skill or workflow, Valendata charges credits for what that run used. Charges are counted in steps of 0.01 credit and never rounded up to a whole credit. Browser time is billed per second while your run holds the browser, from when the session starts until the run finishes. Idle gaps between the steps of a running workflow count.
+When you run an API or workflow, Valendata charges credits for what that run used. Charges are counted in steps of 0.01 credit and never rounded up to a whole credit. Browser time is billed per second while your run holds the browser, from when the session starts until the run finishes. Idle gaps between the steps of a running workflow count.
 
 <Note>
 Browser time after your run ends is free. Valendata may keep a finished run's browser open for a couple of minutes so your next run starts faster. You are not charged for that time.
 </Note>
 
-Every attempt is charged for what it used, whatever the outcome. Credits are not given back when a run fails, returns no rows, or stops at a human check, or when a skill creation, workflow, or repair does not work. This is true even when the failure is on our side (our proxy, our cloud browser, a worker restart, an error in our code, or an AI provider outage). See [Runs](/concepts/runs#why-a-run-failed).
+Every attempt is charged for what it used, whatever the outcome. Credits are not given back when a run fails, returns no rows, or stops at a human check, or when an API creation, workflow, or repair does not work. This is true even when the failure is on our side (our proxy, our cloud browser, a worker restart, an error in our code, or an AI provider outage). See [Runs](/concepts/runs#why-a-run-failed).
 
 ### AI model usage
 
@@ -99,7 +99,7 @@ Runs in a workspace draw from the workspace owner's balance, whoever starts them
 </Accordion>
 
 <Accordion title="Do I need a plan to start?">
-  No. Free accounts get 100 credits every month, no card needed. Use them to create and test your first skills, then pick a monthly plan when you need more.
+  No. Free accounts get 100 credits every month, no card needed. Use them to create and test your first APIs, then pick a monthly plan when you need more.
 </Accordion>
 
 <Accordion title="Can I cancel my plan?">

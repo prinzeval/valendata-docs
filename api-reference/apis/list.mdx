@@ -1,0 +1,11 @@
+---
+title: "List APIs"
+description: "Your APIs and those shared into your workspaces, newest first, with their inputs and health."
+openapi: "GET /v1/skills"
+---
+
+Search with `q` (name, slug, or description), filter with `status` (`active` or `draft`) and with `category` (a [category](/concepts/apis#categories) slug, such as `real_estate`; an unknown one is `422`). Page with `limit` (1–100, default 50) and `cursor`; see [Pagination](/api-reference/pagination-and-idempotency#pagination).
+
+Each item has the API's `slug`, its `category` and `category_label`, its `inputs`, `health` over the last 20 runs, `last_run_at`, and `api_endpoint` / `runs_endpoint` to run it. For the full contract, call [Get an API](/api-reference/apis/get).
+
+Needs `skills:read`. MCP tool: `list_skills`.

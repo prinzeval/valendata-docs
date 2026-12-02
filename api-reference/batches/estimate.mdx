@@ -10,12 +10,12 @@ The answer:
 
 | Field | What it is |
 | --- | --- |
-| `credits_per_input` | What one input is expected to cost. `basis` says where it comes from: `typical_of_recent_runs` (the skill's typical recent run) or `base_price` (the skill's base price, when it has no recent runs). |
+| `credits_per_input` | What one input is expected to cost. `basis` says where it comes from: `typical_of_recent_runs` (the API's typical recent run) or `base_price` (the API's base price, when it has no recent runs). |
 | `estimated_credits` | `credits_per_input` times the number of inputs. |
 | `balance` | Your credit balance now. |
 | `affordable_inputs`, `affordable` | About how many inputs your balance covers, and whether it covers them all. |
-| `concurrency`, `max_concurrency` | How many inputs would run at once, and the most your account allows for this skill. |
+| `concurrency`, `max_concurrency` | How many inputs would run at once, and the most your account allows for this API. |
 
-What batches are and their limits: [Run one skill over many inputs](/guides/run-a-skill#run-one-skill-over-many-inputs).
+What batches are and their limits: [Run one API over many inputs](/guides/run-an-api#run-one-skill-over-many-inputs).
 
 Needs `skills:invoke`.

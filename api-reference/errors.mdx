@@ -11,10 +11,10 @@ description: "Status codes, error bodies, request ids, rate limits, and how many
 | `400` | The body is not valid JSON, or a `cursor` or `Idempotency-Key` is not valid. | Fix the request. |
 | `401` | The key is missing, malformed, revoked, or expired. `code` is `unauthorized`. | Send a valid key. See [Authentication](/api-reference/authentication). |
 | `402` | Not enough credits to start (`detail` has `current_balance` and `required`), or your workspace spend cap is reached (`detail` has `cap` and `spent`). Every run endpoint checks this before anything starts, background runs included. | Top up or ask the owner to raise the cap, then retry. |
-| `403` | The key lacks a scope, you may not do this to a skill or workflow you can see (for example, only the owner can restore or pin), or you tried to run a public marketplace skill you have not cloned (`clone_required`). | Check the scope and the owner. For `clone_required`, clone the skill and run your copy. |
-| `404` | It does not exist, or it is not yours to see. A private skill, workflow, or run of someone else's is a `404`, never a `403`, so nobody learns it exists. | Check the slug or id. |
+| `403` | The key lacks a scope, you may not do this to an API or workflow you can see (for example, only the owner can restore or pin), or you tried to run a public marketplace API you have not cloned (`clone_required`). | Check the scope and the owner. For `clone_required`, clone the API and run your copy. |
+| `404` | It does not exist, or it is not yours to see. A private API, workflow, or run of someone else's is a `404`, never a `403`, so nobody learns it exists. | Check the slug or id. |
 | `405` | The route exists but not with this method. The `Allow` header lists the methods it takes. | Use one of those. |
-| `409` | A conflict: the skill is already being improved, it already has a schedule, a workflow still uses the skill you are deleting, the run is not waiting for a code, a request with the same `Idempotency-Key` is still running, or the browser it needs is not available (`cloud_browser_paused`, `extension_not_connected`). | `detail` says which. |
+| `409` | A conflict: the API is already being improved, it already has a schedule, a workflow still uses the API you are deleting, the run is not waiting for a code, a request with the same `Idempotency-Key` is still running, or the browser it needs is not available (`cloud_browser_paused`, `extension_not_connected`). | `detail` says which. |
 | `410` | The [question](/api-reference/logins/answer-question) you answered expired first. The body is `{"card": …}`, the card as it stands, with `status` `expired`. | Run or create again to get a new question. |
 | `413` | The request body is too large. | Send less. |
 | `415` | The body's `Content-Type` is not one this route takes. | Send JSON with `Content-Type: application/json`. |
@@ -75,7 +75,7 @@ A `403` because the key lacks a scope names the scope in `detail`:
 }
 ```
 
-A `403` because you ran a public marketplace skill you have not cloned runs nothing. `detail.clone_url` is the route to [clone it](/api-reference/skills/clone); then run your copy's slug:
+A `403` because you ran a public marketplace API you have not cloned runs nothing. `detail.clone_url` is the route to [clone it](/api-reference/apis/clone); then run your copy's slug:
 
 ```json
 {
@@ -103,7 +103,7 @@ A `422` for a field that does not validate:
 }
 ```
 
-A `422` for bad skill inputs lists every problem and the inputs the skill accepts in `detail`:
+A `422` for bad API inputs lists every problem and the inputs the API accepts in `detail`:
 
 ```json
 {
@@ -200,7 +200,7 @@ X-RateLimit-Reset: 1720000060
 | --- | --- |
 | Runs in progress | A limit per account. Runs that wait for the result get `429`; background runs queue (up to about an hour, then fail uncharged). |
 | Rows per run | `max_results` up to 500. `0` returns the whole list. |
-| Skill creations | 10 in progress, counting the ones waiting for a browser, at least 10 credits to start, 30 minutes each. |
-| Improvements | 1 in progress per account and per skill, 6 an hour, at least 10 credits to start. |
+| API creations | 10 in progress, counting the ones waiting for a browser, at least 10 credits to start, 30 minutes each. |
+| Improvements | 1 in progress per account and per API, 6 an hour, at least 10 credits to start. |
 | Workflow wait | `wait` up to 120 seconds on `POST /v1/workflows/{slug}/run`. |
 | Items per list page | `limit` up to 100. See [Pagination](/api-reference/pagination-and-idempotency#pagination). |

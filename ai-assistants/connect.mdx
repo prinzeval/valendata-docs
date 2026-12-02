@@ -1,13 +1,13 @@
 ---
 title: "Connect your AI assistant"
-description: "Add Valendata to Claude, ChatGPT, Cursor, Muse, or any MCP client. Sign in once, choose what it may do, and your skills and workflows show up as tools."
+description: "Add Valendata to Claude, ChatGPT, Cursor, Muse, or any MCP client. Sign in once, choose what it may do, and your APIs and workflows show up as tools."
 ---
 
-Valendata runs a hosted [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server. Connect it to your AI assistant and the assistant can run your skills and workflows, create and improve skills, schedule them, and read or save facts in your knowledge base. It acts as you, only with the permissions you approve, and you can disconnect it at any time. Every run is billed to your account the same as pressing **Run** yourself.
+Valendata runs a hosted [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server. Connect it to your AI assistant and the assistant can run your APIs and workflows, create and improve APIs, schedule them, and read or save facts in your knowledge base. It acts as you, only with the permissions you approve, and you can disconnect it at any time. Every run is billed to your account the same as pressing **Run** yourself.
 
 ## Before you start
 
-- A Valendata account with at least one skill or workflow, or credits to create one.
+- A Valendata account with at least one API or workflow, or credits to create one.
 - An assistant that supports remote MCP servers.
 
 ## Server URL
@@ -21,7 +21,7 @@ Both serve the same tools. You can also copy them from **Settings → Connectors
 
 ## Add it to your assistant
 
-Using Claude Code, Codex or Cursor? The [agent kit](/ai-assistants/agent-kit) adds the server and the Valendata skill in one line.
+Using Claude Code, Codex or Cursor? The [agent kit](/ai-assistants/agent-kit) adds the server and the Valendata agent skill in one line.
 
 Menu names in these apps change from time to time. If a label does not match, look for the option to add a custom connector or a remote MCP server.
 
@@ -110,7 +110,7 @@ If your client cannot do an OAuth sign-in, send an API key as the bearer token:
 
 ## What the assistant sees
 
-Each skill you can run is a tool named `skill_<slug>`, and each workflow is `workflow_<slug>`, with typed inputs and outputs and a short track record in the description. There are also tools to list, create, update, schedule, and improve them. See [MCP tools](/ai-assistants/mcp-tools) for the full list and [Limits and side effects](/ai-assistants/limits-and-side-effects) for what each one changes.
+Each API you can run is a tool named `skill_<slug>`, and each workflow is `workflow_<slug>`, with typed inputs and outputs and a short track record in the description. There are also tools to list, create, update, schedule, and improve them. See [MCP tools](/ai-assistants/mcp-tools) for the full list and [Limits and side effects](/ai-assistants/limits-and-side-effects) for what each one changes.
 
 ## Disconnect
 
@@ -118,19 +118,19 @@ Each skill you can run is a tool named `skill_<slug>`, and each workflow is `wor
 - **In your assistant**: remove the connector. This does not revoke tokens on Valendata's side, so revoke there too.
 - **API key**: revoke it in **Settings → API Keys**.
 
-Clients can also revoke a token with `POST https://api.valendata.com/oauth/revoke` (RFC 7009). Disconnecting never deletes your skills, workflows, runs, or knowledge base.
+Clients can also revoke a token with `POST https://api.valendata.com/oauth/revoke` (RFC 7009). Disconnecting never deletes your APIs, workflows, runs, or knowledge base.
 
 ## Troubleshooting
 
 <AccordionGroup>
-  <Accordion title="The assistant shows no skill tools">
-    Check that you granted `skills:read` and that you have at least one active skill. Then refresh the tool list or reconnect.
+  <Accordion title="The assistant shows no API tools">
+    Check that you granted `skills:read` and that you have at least one active API. Then refresh the tool list or reconnect.
   </Accordion>
   <Accordion title="A tool says a scope is missing">
     You did not grant that scope. Revoke the app in **Settings → Connectors**, reconnect, and tick the scope.
   </Accordion>
-  <Accordion title="A skill needs me to sign in to a website">
-    Give the skill a saved login or a signed-in browser profile. See [Use a saved login](/guides/use-a-saved-login).
+  <Accordion title="An API needs me to sign in to a website">
+    Give the API a saved login or a signed-in browser profile. See [Use a saved login](/guides/use-a-saved-login).
   </Accordion>
   <Accordion title="Calls fail with not enough credits">
     Top up from the billing page. See [Credits](/concepts/credits).

@@ -1,15 +1,15 @@
 ---
-title: "Create a skill"
-description: "Make a skill from one sentence, by recording yourself in the app, or by cloning one from the marketplace."
+title: "Create an API"
+description: "Make an API from one sentence, by recording yourself in the app, or by cloning one from the marketplace."
 ---
 
-There are three ways to get a skill:
+There are three ways to get an API:
 
 | Way | Best for | Can sign in to sites? |
 | --- | --- | --- |
 | [From a sentence](#from-a-sentence) | Search results, listings, directories, public or behind a saved login. | Yes, with a [saved login](/concepts/logins-and-browser-profiles) |
 | [By recording it](#by-recording-it) | Tasks behind your sign-in, or that need exact clicks. | Yes |
-| [From the marketplace](/guides/use-the-marketplace) | Common tasks someone has already built. | Depends on the skill |
+| [From the marketplace](/guides/use-the-marketplace) | Common tasks someone has already built. | Depends on the API |
 
 ## From a sentence
 
@@ -17,9 +17,9 @@ You describe the task and the page it starts on. Valendata first looks for the s
 
 You can start it from:
 
-- **The app**: **My Skills → Create Skill → Describe it**. The product tour and Igris, the in-app assistant, can do it too.
-- **Your AI assistant**: ask it to create a skill. It uses the `create_skill` tool. See [MCP tools](/ai-assistants/mcp-tools).
-- **The API**: [`POST /v1/skills`](/api-reference/skills/create).
+- **The app**: **My APIs → Create API → Describe it**. The product tour and Igris, the in-app assistant, can do it too.
+- **Your AI assistant**: ask it to create an API. It uses the `create_skill` tool. See [MCP tools](/ai-assistants/mcp-tools).
+- **The API**: [`POST /v1/skills`](/api-reference/apis/create).
 
 Optionally name the **inputs** (with the example value the task uses) and the **output fields** you want. If you leave them out, Valendata works them out from the task. Names are turned into `snake_case`, so `Phone number` becomes `phone_number`.
 
@@ -29,9 +29,9 @@ Many sites publish their data through an open API: a web address that answers wi
 
 If the site blocks our servers and you have agreed that Valendata may use your Chrome with the Valendata extension connected, it may open the start page once in a background tab of your Chrome, then close it. Your other tabs are not touched, and nothing is recorded.
 
-When the task names a value, such as "jobs in the programming category", the skill turns it into an [input](/concepts/skills#inputs) that the site really understands. When no such value exists on the site, the creation does not guess.
+When the task names a value, such as "jobs in the programming category", the API turns it into an [input](/concepts/apis#inputs) that the site really understands. When no such value exists on the site, the creation does not guess.
 
-If an API fits, the skill is built on it. There is no recording. Each run reads the site's own data with no browser. The creation's `source` is `api`, and `api_endpoint` names what it reads, such as `gamma-api.polymarket.com/markets`. In the app, the skill shows **Reads gamma-api.polymarket.com's public API**. When the API's list leaves out fields you asked for, the skill also reads each record's own page of data, so every row still has its fields. A row whose extra read fails keeps its other fields, and the run's `drifted_fields` says how many rows were left empty and why.
+If an API fits, the API is built on it. There is no recording. Each run reads the site's own data with no browser. The creation's `source` is `api`, and `api_endpoint` names what it reads, such as `gamma-api.polymarket.com/markets`. In the app, the API shows **Reads gamma-api.polymarket.com's public API**. When the API's list leaves out fields you asked for, the API also reads each record's own page of data, so every row still has its fields. A row whose extra read fails keeps its other fields, and the run's `drifted_fields` says how many rows were left empty and why.
 
 If no API fits, it records in a browser. `source` is `browser`, and `source_note` says why.
 
@@ -44,7 +44,7 @@ Two optional fields change this:
 
 A creation with a saved login (`login_id`) does not look for an API: its data is behind a sign-in. Sending `login_id` with `source: "api"`, or `api_url` with `source: "browser"`, is refused.
 
-A skill built on an API costs what any API skill run costs. To add a field to one you already have, use [Add fields](/guides/improve-a-skill#skills-built-on-an-open-api).
+An API built on a site's open API costs what any other API run costs. To add a field to one you already have, use [Add fields](/guides/improve-an-api#apis-built-on-an-open-api).
 
 ### Which browser records it
 
@@ -56,7 +56,7 @@ The browser is used only when no open API is found. Pick it under **Browser** in
 | `cloud` | **Cloud** | A Valendata cloud browser only. |
 | `extension` | **My Chrome** | Your own Chrome, through the Valendata extension. Chrome must be open with the extension connected. It uses your Chrome's own sign-ins. |
 
-The browser never changes by itself. Pick **My Chrome** for sites that block cloud browsers. While the cloud browser is paused, an `auto` or `cloud` creation that needs a browser is refused before it starts with `409` `cloud_browser_paused`, and nothing is charged. The message says why. To record it in your own Chrome, create it again with `browser: "extension"`. For how the two browsers differ when a skill runs, see [Where a skill runs](/concepts/skills#where-a-skill-runs).
+The browser never changes by itself. Pick **My Chrome** for sites that block cloud browsers. While the cloud browser is paused, an `auto` or `cloud` creation that needs a browser is refused before it starts with `409` `cloud_browser_paused`, and nothing is charged. The message says why. To record it in your own Chrome, create it again with `browser: "extension"`. For how the two browsers differ when an API runs, see [Where an API runs](/concepts/apis#where-an-api-runs).
 
 <CodeGroup>
 
@@ -100,17 +100,17 @@ print(creation["status"], creation.get("slug"), creation.get("next_step"))
 
 </CodeGroup>
 
-The call answers at once with a `creation_id`. Read [`GET /v1/skill-creations/{creation_id}`](/api-reference/skills/get-creation) about every 30 seconds. Stop when `status` is `ready`, `needs_fix`, `failed`, or `cancelled`.
+The call answers at once with a `creation_id`. Read [`GET /v1/skill-creations/{creation_id}`](/api-reference/apis/get-creation) about every 30 seconds. Stop when `status` is `ready`, `needs_fix`, `failed`, or `cancelled`.
 
 | `status` | Meaning |
 | --- | --- |
 | `queued` | Waiting to start, or looking for an open API. While it waits for a free browser, `queue_position` says how many of your creations are ahead. |
 | `recording` | The browser is doing the task. |
-| `validating` | Saved as a skill (`slug` is set). Valendata runs it once more to check it. |
+| `validating` | Saved as an API (`slug` is set). Valendata runs it once more to check it. |
 | `ready` | Passed the check. You can run it. |
-| `needs_fix` | Saved as a **draft** skill (`slug` is set), but the check run did not pass. Fix it with [`POST /v1/skills/{slug}/improve`](/api-reference/improvements/improve) (MCP: `improve_skill`). Do not create it again. |
+| `needs_fix` | Saved as a **draft** API (`slug` is set), but the check run did not pass. Fix it with [`POST /v1/skills/{slug}/improve`](/api-reference/improvements/improve) (MCP: `improve_skill`). Do not create it again. |
 | `failed` | Did not work and nothing was saved. `error` says why and `diagnosis` suggests what to try. The credits it used are not given back. |
-| `cancelled` | You [stopped it](/api-reference/skills/cancel-creation) while it was building. Nothing was saved. |
+| `cancelled` | You [stopped it](/api-reference/apis/cancel-creation) while it was building. Nothing was saved. |
 
 Each check also tells you:
 
@@ -118,8 +118,8 @@ Each check also tells you:
 | --- | --- |
 | `task`, `start_url`, `name` | What you asked for. |
 | `progress` | The latest step in plain words, such as `Step 4: typing 'trouser' into the search box`. While it waits, it reads like `Waiting for a free browser — 1 ahead`. Show it to whoever is waiting. |
-| `browser` | Where it records: `cloud` or `extension` (your Chrome). `null` until it starts, and for a skill built on an API. |
-| `source` | How the saved skill reads the site: `api` (its open API) or `browser` (a recording). `null` until a skill is saved. |
+| `browser` | Where it records: `cloud` or `extension` (your Chrome). `null` until it starts, and for an API built on an API. |
+| `source` | How the saved API reads the site: `api` (its open API) or `browser` (a recording). `null` until an API is saved. |
 | `api_endpoint` | For `source: "api"`, the API it reads, as host and path. Otherwise `null`. |
 | `source_note` | For `source: "browser"`, why it was not built on an open API. |
 | `queue_position` | While it waits for a free browser, how many of your creations are ahead of it. Otherwise `null`. |
@@ -151,28 +151,28 @@ A creation that needs a fix looks like this:
 }
 ```
 
-To see all your creations, newest first, use [List skill creations](/api-reference/skills/list-creations). Pass `status=active` for the ones still going.
+To see all your creations, newest first, use [List API creations](/api-reference/apis/list-creations). Pass `status=active` for the ones still going.
 
-To stop one that is still going, use [Cancel a skill creation](/api-reference/skills/cancel-creation). It stops at its next step. Credits it already used are not refunded.
+To stop one that is still going, use [Cancel an API creation](/api-reference/apis/cancel-creation). It stops at its next step. Credits it already used are not refunded.
 
 **Limits:** up to 10 creations at a time, counting the ones waiting, at least 10 credits to start, and 30 minutes per creation. Creations that cannot start yet wait in a queue (`queued`) for a free browser. Nothing is charged while one waits.
 
-**Behind a sign-in:** if the start page asks you to sign in, pick a saved login under **Sign in with** (`login_id` in the API, from [List logins](/api-reference/logins/list)). The browser signs in with it first, and the new skill keeps using that login. Without one, it uses your saved login for the site. With several saved there and none marked as the default, the creation stops and asks which one (`needs_user` kind `choose_login`). With no saved login, it can make an account with the sign-up email you chose; with no sign-up email either, it stops and asks which email to use. See [Logins and browser profiles](/concepts/logins-and-browser-profiles).
+**Behind a sign-in:** if the start page asks you to sign in, pick a saved login under **Sign in with** (`login_id` in the API, from [List logins](/api-reference/logins/list)). The browser signs in with it first, and the new API keeps using that login. Without one, it uses your saved login for the site. With several saved there and none marked as the default, the creation stops and asks which one (`needs_user` kind `choose_login`). With no saved login, it can make an account with the sign-up email you chose; with no sign-up email either, it stops and asks which email to use. See [Logins and browser profiles](/concepts/logins-and-browser-profiles).
 
 ## By recording it
 
 <Steps>
   <Step title="Start recording">
-    Open a new session from the dashboard. In the chat box, switch on **Record Skill**. It shows **Recording...** while it is on.
+    Open a new session from the dashboard. In the chat box, switch on **Record API**. It shows **Recording...** while it is on.
   </Step>
   <Step title="Do the task">
     Type the task for the agent, or use the browser yourself: sign in, search, page through results, and reach the data you want. Every step is recorded.
   </Step>
   <Step title="Stop and publish">
-    Stop the session. The recording is saved under **Configs**. Open it, click **Publish as skill**, give it a name and description, choose the visibility, and click **Publish Skill**.
+    Stop the session. The recording is saved under **Configs**. Open it, click **Publish as API**, give it a name and description, choose the visibility, and click **Publish API**.
   </Step>
   <Step title="Check the inputs and output fields">
-    Open the skill. Under **Available inputs**, turn on the ones a run should be able to change. Under **Data contract**, click **Suggest** to detect output fields from the recording, then rename them or [change their type](/concepts/skills#output-field-types).
+    Open the API. Under **Available inputs**, turn on the ones a run should be able to change. Under **Data contract**, click **Suggest** to detect output fields from the recording, then rename them or [change their type](/concepts/apis#output-field-types).
   </Step>
 </Steps>
 
@@ -180,5 +180,5 @@ If the site needs a sign-in on later runs, attach a browser profile or a saved l
 
 ## Next
 
-- [Run a skill](/guides/run-a-skill)
-- [Improve a skill](/guides/improve-a-skill) if a field comes back empty.
+- [Run an API](/guides/run-an-api)
+- [Improve an API](/guides/improve-an-api) if a field comes back empty.

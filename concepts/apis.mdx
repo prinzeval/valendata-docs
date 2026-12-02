@@ -1,0 +1,152 @@
+---
+title: "APIs"
+description: "An API is one website task, saved so you can run it again with new inputs and get rows in the same shape every time."
+---
+
+An **API** is one task on a website, saved so it can be run again. For example: "search Google Maps for dentists in a city and list name, rating, and phone". Valendata does the task once in a browser, learns the steps, and saves them. Every later run replays those steps with your inputs.
+
+## What an API is made of
+
+| Part | What it is | Example |
+| --- | --- | --- |
+| **Name and slug** | The API's name, and the short id you use in the API and in tool names. | `Austin dentists`, `austin-dentists` |
+| **Inputs** | The values you can change on each run. Each has a type, an optional default, and a way it acts on the data. See [Inputs](#inputs). | `city` (string, default `Austin`) |
+| **Output fields** | The columns every row has. Each has a type, such as text, a price, or a date. See [Output field types](#output-field-types). | `name`, `rating`, `phone` |
+| **Contract** | The inputs and output fields together, as JSON Schema. Callers and AI assistants read it to know what to send and what comes back. | `input_schema`, `output_json_schema` |
+| **Version** | The saved steps. Every change makes a new numbered version, so you can compare and roll back. | version `3` |
+| **Visibility** | `private` (only you), `workspace` (shared with a team workspace), or `public` (listed in the [marketplace](/guides/use-the-marketplace)). | `private` |
+
+## Inputs
+
+An input acts on the data in one of three ways:
+
+| Acts as | What it does | Example |
+| --- | --- | --- |
+| `request` | Sent to the site, so the site answers only the matching records: a query parameter, a part of the address, or a key in the request body. Only an API built on an [open API](/guides/create-an-api#open-apis-first) has a request to send it with. | `q` sent as `?q=laptop`; `category` filled into `https://example.com/categories/{value}.rss` |
+| `filter` | Keeps only the rows that match. It is applied after the rows are fetched, so it works on any API, including sites that cannot filter for you. | `department` keeps rows whose `department` contains `Engineering` |
+| `step` | Typed into the page in place of the value the recording used. | `city` replaces `Austin` in the search box |
+
+A filter is one of these kinds:
+
+| Kind | A row is kept when |
+| --- | --- |
+| `contains` | One of the named fields contains the value. Case does not matter. |
+| `equals` | One of the named fields is exactly the value. Case does not matter. |
+| `one_of` | One of the named fields is one of the values, separated by commas. |
+| `min`, `max` | The field's number is at least, or at most, the value. `$1,234.50` reads as `1234.5`. |
+| `since` | The field's date is on or after the value: a date like `2026-10-01`, or a span back from now like `24h`, `7d`, `2w`, or `3 months`. |
+
+A filter runs before rows are counted against `max_results`, so a run still returns up to `max_results` matching rows. An API built on an open API reads more pages when the filter drops rows. A run where no row matches returns no rows. A filter value that cannot be read, such as a `min` of `abc`, fails the run and says which input was wrong. It is never ignored.
+
+### Available inputs
+
+Valendata works out every input an API can take when the API is created, and again each time its steps change. It tries each one for real before it lists it. A `request` input must change the rows the site answers. A `filter` must keep some of the API's sample rows. What it finds depends on where the rows come from:
+
+- **A recording**: the values typed and the parts of the address it opened, plus filters on the output fields.
+- **An open API**: the parameters its docs show, the ones the call already sends, and the fields that make good filters. A field with a few repeating values (a status, a region) is offered as `one_of` with its values. A number is offered as `min` and `max`, a date as `since`, and the text fields together as one `keyword`.
+- **A feed**: the site's other feeds for each category or tag, as one input whose known values are those categories.
+- **A known platform**: its standard parameters, such as a Shopify store's collection, a WordPress site's search and categories, or Algolia's query. Job boards (Greenhouse, Lever, Ashby, Workable) list every job at once, so their department, location, and keyword are filters.
+
+On the API's page, **Available inputs** lists them, each with a switch. Turn on the ones a run should be able to change. **Look again** works the list out again now, charged to you. Over the API, the list is the API's [`available_inputs`](/api-reference/apis/get#available-inputs), and you turn one on or off with [Update an API](/api-reference/apis/update#inputs).
+
+A `request` input or a `filter` can always be turned off: the API then runs as it did before. A `step` input cannot be turned off while the recorded steps still use it.
+
+Working out the list is part of what a new API costs. After a change you make or an automatic repair, it is charged to you.
+
+## Output field types
+
+Each output field has a type. A run reads every value as its field's type, whichever way the rows were read: a browser, a page download, or an API.
+
+| Type | What a row holds | Example |
+| --- | --- | --- |
+| `string` | The text as read. | `"Lone Star Dental"` |
+| `number` | A number. | `15178867.53` |
+| `integer` | A whole number. | `1204` |
+| `boolean` | `true` or `false`. | `true` |
+| `date` | A calendar date, `YYYY-MM-DD`. | `"2026-10-30"` |
+| `datetime` | A moment in UTC, ISO 8601. A relative value, such as "Ends in 13 days", is made absolute from the run's time. | `"2026-10-30T23:59:00Z"` |
+| `url` | An absolute address. | `"https://example.com/item/42"` |
+| `price` | The amount as a number. When the value showed a currency, `<field>_currency` beside it holds the ISO 4217 code. | `47.82`, `price_currency: "GBP"` |
+| `chance` | A probability from 0 to 1. | `"73%"` → `0.73` |
+| `percent` | Percentage points. | `"73%"` → `73` |
+| `count` | A whole number. | `"1.5k"` → `1500` |
+| `duration` | Seconds. | `"2h 30m"` → `9000` |
+| `array`, `object` | Passed through as the run produced them. | |
+
+**How a type is set.** For a new API, Valendata picks each field's type from two things that must agree: what the field is called and described as, and its sample values. At least three values must be filled, and nearly all of them must read as that type. A field that cannot be decided yet is decided by a later run's sample. Numbers are never typed from values alone, so a zip code like `02134` stays text. APIs made before types return what they always have, until you change a field's type.
+
+**Change a type.** On the API's page, pick it next to the field under **Data contract**. Over the API, send `outputs.update` with `type` to [Update an API](/api-reference/apis/update). `string` makes a field text again. The first time you retype a field on an older API, its other fields keep the shape they return today.
+
+**Values that do not fit.** A value that cannot be read as its type is kept as printed, never dropped. The run lists these in `type_notes`: the field, its type, how many values, and up to 3 examples. In the app this shows as **Some values were kept as printed**. A field with no value is `""`.
+
+In the API's `output_json_schema`, a typed field reads as its type or a string, for example `["number", "string"]`, because a value that does not fit stays text. `date`, `datetime`, and `url` are strings with a `format`. A `price` field also lists its `<field>_currency`.
+
+## Categories
+
+Every API is in one category, so you can browse the [marketplace](/guides/use-the-marketplace) and your own APIs by kind. The list is fixed:
+
+| Slug | Category |
+| --- | --- |
+| `real_estate` | Real Estate |
+| `travel` | Travel |
+| `ecommerce` | E-commerce |
+| `social_media` | Social Media |
+| `finance` | Finance |
+| `jobs` | Jobs |
+| `news_media` | News & Media |
+| `government_public` | Government & Public Data |
+| `healthcare` | Healthcare |
+| `education` | Education |
+| `entertainment` | Entertainment |
+| `sports` | Sports |
+| `food_dining` | Food & Dining |
+| `maps_geo` | Maps & Places |
+| `weather` | Weather |
+| `crypto` | Crypto & Web3 |
+| `automotive` | Automotive |
+| `reviews` | Reviews & Ratings |
+| `b2b_directories` | B2B & Company Directories |
+| `developer_tools` | Developer Tools |
+| `streaming_video` | Streaming & Video |
+| `music` | Music |
+| `marketplaces` | Marketplaces & Classifieds |
+| `events` | Events & Tickets |
+| `other` | Other |
+
+When you create or clone an API, Valendata picks its category from the site it works on and what it returns. You can change it: in the app, pick another one on the API's page; over the API, send `category` to [Update an API](/api-reference/apis/update). A category you pick is kept. An unknown slug is refused with `422`.
+
+To filter by category, pass the slug as `category` to [List APIs](/api-reference/apis/list) or [Find an API for a task](/api-reference/marketplace/search). [List API categories](/api-reference/apis/list-categories) and [List marketplace categories](/api-reference/marketplace/list-categories) count the APIs in each one.
+
+## Where an API runs
+
+An API runs in a browser, on your behalf:
+
+- **A Valendata cloud browser.** Works when your computer is off. Used for schedules and API calls by default.
+- **Your own browser**, through the Valendata extension. Uses the sites you are already signed in to.
+
+Sometimes the cloud browser is paused. While it is, a run that needs it is refused before it starts, and nothing is charged. The run never moves to your Chrome by itself. In the app, **Remote** is greyed out and you can pick **Extension**. Over the API and MCP, the answer is `409` with code `cloud_browser_paused`: to run it in your own Chrome, call again with `browser_type` `extension`. APIs built on a site's open API, or on a fast path, run as usual. [Get your account](/api-reference/account/get) shows whether it is paused, in `cloud_browser`.
+
+If a site needs a sign-in, the API can use a [saved login or browser profile](/concepts/logins-and-browser-profiles). Each API runs on the fastest [speed tier](/concepts/keeping-apis-working#speed-tiers) that works on its site: about 1 second, a few seconds, or about a minute with its recorded steps.
+
+## Ways to use an API
+
+| Where | How |
+| --- | --- |
+| The app | Open the API, fill in the inputs, click **Run**. |
+| Your code | Call the API. See [Run an API](/guides/run-an-api). |
+| An AI assistant | Each API is a tool named `skill_<slug>`. See [Connect your AI assistant](/ai-assistants/connect). |
+| A schedule | See [Schedule an API or workflow](/guides/schedule). |
+| A workflow | Add it as an API step. See [Workflows](/concepts/workflows). |
+
+Every one of these creates a [run](/concepts/runs) and uses [credits](/concepts/credits).
+
+<Note>
+  You are responsible for having the right to access the sites and data your APIs use. Follow each site's terms of use and keep request rates reasonable. See the [Terms of Service](https://www.valendata.com/terms-and-conditions).
+</Note>
+
+## Related
+
+- [Create an API](/guides/create-an-api)
+- [Improve an API](/guides/improve-an-api)
+- [Site APIs](/concepts/site-apis): your APIs on one site, called by name
+- [API reference](/api-reference/apis/list)
