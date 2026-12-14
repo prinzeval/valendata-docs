@@ -5,14 +5,14 @@ description: "What runs cost: every AI model, browser and proxy minute, search, 
 
 You pay for what a run uses, in credits. Every part of a run is metered on its own and priced at the rates below. There are no flat fees on top.
 
-New accounts get **100 free credits every month**, no card needed. After that, credits come from a [monthly plan or a one-time top-up](#getting-credits), at **\$1 = 100 credits**.
+Credits are kept in two balances. **Automation credits** pay for creating and running APIs, workflows and browser work. **Research credits** pay for chat, voice, search and the AI assistant. New accounts get **15 free credits, one time**, to try prebuilt APIs, no card needed. After that, credits come from a [monthly plan or a one-time top-up](#getting-credits).
 
 ## How a run is charged
 
 When you run an API or workflow, Valendata charges credits for what that run used. Charges are counted in steps of 0.01 credit and never rounded up to a whole credit. Browser time is billed per second while your run holds the browser, from when the session starts until the run finishes. Idle gaps between the steps of a running workflow count.
 
 <Note>
-Browser time after your run ends is free. Valendata may keep a finished run's browser open for a couple of minutes so your next run starts faster. You are not charged for that time.
+Browser time after your run ends is free. Valendata may keep a finished run's browser open for several minutes so your next run starts faster. You are not charged for that time. A run that picks up a browser that is already open pays for the time it used it.
 </Note>
 
 Every attempt is charged for what it used, whatever the outcome. Credits are not given back when a run fails, returns no rows, or stops at a human check, or when an API creation, workflow, or repair does not work. This is true even when the failure is on our side (our proxy, our cloud browser, a worker restart, an error in our code, or an AI provider outage). See [Runs](/concepts/runs#why-a-run-failed).
@@ -62,25 +62,25 @@ Verification handling happens, and is billed, only when a task meets a challenge
 
 ## Getting credits
 
-Free accounts get **100 credits every month**, no card needed. After that, credits come from a monthly plan, from one-time top-ups, or both. **\$1 = 100 credits.**
+New accounts get **15 free credits, one time**, no card needed, to run prebuilt APIs. They do not renew, and creating your own APIs needs a paid plan or purchased credits. After that, credits come from a monthly plan, from one-time top-ups, or both.
 
 ### Monthly plans
 
-Plans are monthly subscriptions. Each one adds its credits every month on your billing date. The bigger plans cost less per credit:
+Plans are monthly subscriptions. Each one adds both balances every month on your billing date:
 
-| Plan | Credits a month | Price | Price per credit |
+| Plan | Research credits | Automation credits | Price |
 | --- | --- | --- | --- |
-| Starter | 1,000 | \$10 / month | \$0.0100 |
-| Growth | 5,000 | \$45 / month *(10% off)* | \$0.0090 |
-| Pro | 10,000 | \$80 / month *(20% off)* | \$0.0080 |
+| Starter | 90 | 250 | \$10 / month |
+| Growth | 490 | 1,400 | \$45 / month |
+| Pro | 890 | 2,550 | \$80 / month |
 
-Plan credits reset to the plan's amount on each billing date. Cancel any time: the plan stops renewing, and you keep it until the end of the month you paid for.
+Plan credits reset to the plan's amounts on each billing date. Cancel any time: the plan stops renewing, and you keep it until the end of the month you paid for.
 
 ### One-time top-ups
 
-Top up any amount, any time, at \$1 for 100 credits. A top-up is a single payment, not a subscription. **Top-up credits never expire**, and they stay separate from your plan's monthly credits, so a monthly reset never takes them away.
+Top up either balance, from \$10, at 1.5 cents per credit. A top-up is a single payment, not a subscription. **Top-up credits never expire**, and they stay separate from your plan's monthly credits, so a monthly reset never takes them away.
 
-To buy more than 50,000 credits a month, email [info@valendata.com](mailto:info@valendata.com).
+For larger volumes, email [info@valendata.com](mailto:info@valendata.com).
 
 ## Checking your credit balance
 
@@ -99,7 +99,7 @@ Runs in a workspace draw from the workspace owner's balance, whoever starts them
 </Accordion>
 
 <Accordion title="Do I need a plan to start?">
-  No. Free accounts get 100 credits every month, no card needed. Use them to create and test your first APIs, then pick a monthly plan when you need more.
+  No. New accounts get 15 free credits, one time, to run prebuilt APIs. To create your own APIs, pick a monthly plan or buy credits.
 </Accordion>
 
 <Accordion title="Can I cancel my plan?">
@@ -107,5 +107,5 @@ Runs in a workspace draw from the workspace owner's balance, whoever starts them
 </Accordion>
 
 <Accordion title="Can I buy a very large amount?">
-  Yes. For more than 50,000 credits a month, email [info@valendata.com](mailto:info@valendata.com).
+  Yes. For larger volumes, email [info@valendata.com](mailto:info@valendata.com).
 </Accordion>
